@@ -227,7 +227,7 @@ window.__standaloneAssetPromise=(async function(){
     <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 24px">
       <div>
         <div style="font:700 22px Tahoma;color:#fff;letter-spacing:-.5px">Jay Huang</div>
-        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Power electronics, firmware engineer, 10+ y, 5+ y Product</div>
+        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Motor Control &amp; Power Electronics Engineer · 10+ Years Engineering · 5+ Years Product Development</div>
       </div>
       <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
         <div style="display:flex;flex-direction:column;gap:3px">
@@ -257,17 +257,17 @@ window.__standaloneAssetPromise=(async function(){
 const SKILL_DATA = {
   name: "Skills Ecosystem", children: [
     { name: "Control Algorithms", id: "s_controller", children: [
-      { name: "MotorControl", id: "s_motorcontrol", children: [
+      { name: "Motor Control", id: "s_motorcontrol", children: [
         { name: "Capless", id: "s_capless" }, { name: "Speed Control (MF=13)", id: "s_speed_control" }, { name: "Position Control", id: "s_position_control" },
-        { name: "MTPA/MTPV", id: "s_mtpa" }, { name: "FluxWeakening", id: "s_fluxweakening" },
+        { name: "MTPA/MTPV", id: "s_mtpa" }, { name: "Field Weakening", id: "s_fluxweakening" },
         { name: "FOC", id: "s_foc" }, { name: "\u03b8v Control", id: "s__v_control" }, { name: "I/F", id: "s_i_f" }, { name: "V/F", id: "s_v_f" },
         { name: "Six-step current control", id: "s_sixstep_current" }, { name: "Voltage-phase control", id: "s_voltage_phase" }, { name: "Interleaved modulation", id: "s_interleaved" }
       ]},
-      { name: "PositionSensor", id: "s_positionsensor", children: [
-        { name: "Sensorless(B-EMF)", id: "s_sensorless", children: [
-          { name: "SlidingMode", id: "s_slidingmode" }, { name: "Extending-EMF", id: "s_extending_emf" }
+      { name: "Position Sensing & Estimation", id: "s_positionsensor", children: [
+        { name: "Sensorless (Back-EMF)", id: "s_sensorless", children: [
+          { name: "Sliding Mode Observer", id: "s_slidingmode" }, { name: "Extended EMF", id: "s_extending_emf" }
         ]},
-        { name: "HallSensor", id: "s_hallsensor" }, { name: "MR sensor", id: "s_mr_sensor" }, { name: "Encoder (Optical, Magnetic)", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
+        { name: "Hall Sensor", id: "s_hallsensor" }, { name: "MR sensor", id: "s_mr_sensor" }, { name: "Encoder (Optical, Magnetic)", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
       ]},
       { name: "Modulation", id: "s_modulation", children: [
         { name: "SPWM", id: "s_spwm" }, { name: "SVPWM", id: "s_svpwm" }, { name: "DPWM1", id: "s_dpwm1" },
@@ -279,7 +279,7 @@ const SKILL_DATA = {
       ]},
       { name: "DC bus", id: "s_dc_bus", children: [{ name: "PAM (Dynamic boost)", id: "s_pam" }, { name: "CV/CC", id: "s_cv_cc" }, { name: "Current ripple minimization", id: "s_ripple_minimization" }] },
       { name: "Grid", id: "s_grid_ac_load", children: [
-        { name: "PFC", id: "s_pfc" }, { name: "DroopControl", id: "s_droopcontrol" }, { name: "Virtual Z", id: "s_virtual_impedance" },
+        { name: "PFC", id: "s_pfc" }, { name: "Droop Control", id: "s_droopcontrol" }, { name: "Virtual Z", id: "s_virtual_impedance" },
         { name: "PLL", id: "s_pll", children: [
           { name: "QPLL", id: "s_qpll" }, { name: "SRF", id: "s_srf_pll" }, { name: "SOGI", id: "s_sogi" }
         ]}
@@ -301,9 +301,9 @@ const SKILL_DATA = {
           { name: "C++", id: "s_cpp" },
           { name: "Python", id: "s_python" }
         ]},
-        { name: "Quanlity", id: "s_quality", children: [
-          { name: "StaticAnalysis", id: "s_staticanalysis", children: [{ name: "MISRA C", id: "s_polyspace" }] },
-          { name: "DynamicAnalysis", id: "s_dynamicanalysis", children: [
+        { name: "Software Quality", id: "s_quality", children: [
+          { name: "Static Analysis", id: "s_staticanalysis", children: [{ name: "MISRA C", id: "s_polyspace" }] },
+          { name: "Dynamic Analysis", id: "s_dynamicanalysis", children: [
           { name: "Matlab Coverage", id: "s_matlab_coverage" },
           { name: "Matlab Test", id: "s_matlab_test" }
         ]}
@@ -346,7 +346,7 @@ const SKILL_DATA = {
       { name: "Dyno", id: "s_dyno", children: [
         { name: "ActiveLoad", id: "s_activeload", children: [{ name: "Yaskawa", id: "s_yaskawa" }, { name: "YL", id: "s_yl" }, { name: "Delta", id: "s_delta" }, { name: "Siemens", id: "s_siemens" }] },
         { name: "PassiveLoad", id: "s_passiveload", children: [{ name: "EM Brake", id: "s_em_brake" }] },
-        { name: "Shafts alignment", id: "s_shafts_alignment", children: [{ name: "Dial Indicator", id: "s_dial_indicator" }, { name: "Laser Alignment Tool", id: "s_laser_alignment_tool" }] }
+        { name: "Shaft Alignment", id: "s_shafts_alignment", children: [{ name: "Dial Indicator", id: "s_dial_indicator" }, { name: "Laser Alignment Tool", id: "s_laser_alignment_tool" }] }
       ]},
       { name: "Measurement", id: "s_measurement", children: [
         { name: "Motor Characteristic", id: "s_motor_characteristic", children: [{ name: "R, L, Ke, Kt, J…", id: "s_motor_parameters" }] },
@@ -362,16 +362,16 @@ const SKILL_DATA = {
 };
 
 const PROJECTS = {
-  s_pmasynrm: { name: "PMASynRM\n(2020 MOST paper)", type: "Research", app: "Motor", year: "2018~2020", tags: ["680V", "4.5kW", "PhD"], desc: "Y-delta connection\nAnsys Maxwell + Twins co-simulation\n680V, 4.5kW SiC Power board design", result: "", chipH: 117, activeSkills: ["s_fluxweakening", "s_foc", "s_mtpa", "s_matlab", "s_ansys_twins"] },
-  s_two_segment_pmsm: { name: "Six-phase PMSM", type: "Research", app: "Motor", year: "2019~2020", tags: ["Six-Phase"], desc: "DC capacitor minimized\nInterleaved modulation\nAnsys Maxwell + Twins co-simulation\nUp to 50% current ripple eliminated", result: "", chipH: 117, activeSkills: ["s_mtpa", "s_fluxweakening", "s_foc", "s_svpwm", "s_pmsm"] },
-  s_generator: { name: "Portable Generator", type: "Product", app: "Generator", year: "2023~25", tags: ["~3 kW", "THD ≤ 1%"], desc: "Sensorless, Flying Start\nGrid-Forming/Following\nDroop control + Virtual impedance\nCommunication-less paralleling\n(Almost 0A circulating @ no-load)", result: "THD < 1% @ rated (R/L-load)", chipH: 155, activeSkills: ["s_c", "s_matlab", "s_cv_cc", "s_droopcontrol", "s_pmsm", "s_sensorless"] },
-  s_pv_inverter: { name: "PV Inverter\n(KUAS senior project)", type: "Research", app: "Grid", year: "2013~2015", tags: ["Grid-Following"], desc: "Grid-Following(THDv = 2%)\nMPPT", result: "", chipH: 98, activeSkills: ["s_c", "s_pfc", "s_mppt"] },
-  s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020~2021", tags: ["Series-Hybrid", "Engine + Gen"], desc: "Engine + generator control\nStep load from NL to rated in 100ms", result: "", chipH: 79, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
-  s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021~now", tags: ["48–96 V", "~400 A", "12 kW", "15 krpm"], desc: "ISG(Swingback, Cranking, CC/CV)\nVehicle control\n(Road-tested, ARAI certified)\nHill-hold, CVT slip suppression", result: "1MP, 1EVT, 1Patent", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
-  s_refrigerator: { name: "Refrigerator", type: "Product", app: "Appliance", year: "2023", tags: ["Compressor", "Capacitor-less"], desc: "Sensorless control\nCapless control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
-  s_validation_tools: { name: "DAQ_GUI", type: "Product", app: "Tooling", year: "2024~now", tags: ["C++", "ImGui", "Qt", "Python"], desc: "Subproduct of AI coding workflow\nCAN/UART/BLE/WiFi/Ethernet\nRealtime signal plot/analysis (up to 1 ms)\nRAM Scope\nLog parse\nATS/Auto tuning/measurement\n(Integrated Dynometer, DC source, Power meter, Torque sensor, scope)", result: "", chipH: 193, activeSkills: ["s_cpp", "s_python"] },
+  s_pmasynrm: { name: "PM-Assisted SynRM", type: "Research", app: "Motor", year: "2018–2020", tags: [], desc: "2020 MOST paper\nY–Delta winding connection\nElectromagnetic–system co-simulation", result: "680 V / 4.5 kW SiC power stage design", chipH: 117, activeSkills: ["s_fluxweakening", "s_foc", "s_mtpa", "s_matlab", "s_ansys_twins"] },
+  s_two_segment_pmsm: { name: "Six-Phase PMSM", type: "Research", app: "Motor", year: "2019–2020", tags: [], desc: "DC-link capacitance reduction\nInterleaved modulation strategy\nElectromagnetic–system co-simulation", result: "Up to 50% current ripple reduction", chipH: 117, activeSkills: ["s_mtpa", "s_fluxweakening", "s_foc", "s_svpwm", "s_pmsm"] },
+  s_generator: { name: "Portable Generator", type: "Product", app: "Generator", year: "2023–2025", tags: [], desc: "Engine–generator inverter control\nSensorless operation & flying start\nGrid-forming / grid-following\nCommunication-free paralleling", result: "Near-zero no-load circulating current\nTHD < 1% at rated R/L loads", chipH: 155, activeSkills: ["s_c", "s_matlab", "s_cv_cc", "s_droopcontrol", "s_pmsm", "s_sensorless"] },
+  s_pv_inverter: { name: "Grid-Connected PV Inverter", type: "Research", app: "Grid", year: "2013–2015", tags: [], desc: "KUAS Senior Project\nGrid-following control & MPPT", result: "Voltage THD: 2%", chipH: 98, activeSkills: ["s_c", "s_pfc", "s_mppt"] },
+  s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020–2021", tags: [], desc: "Engine–generator coordinated control", result: "No-load to rated-load step in 100 ms", chipH: 79, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
+  s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwingback, cranking & CC/CV\nHill-hold & CVT slip mitigation", result: "Road-tested / ARAI-certified applications\n1 MP · 1 EVT · 1 Patent", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
+  s_refrigerator: { name: "Refrigeration Motor Drive", type: "Product", app: "Appliance", year: "2023", tags: [], desc: "Sensorless compressor drive\nCapacitor-less control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
+  s_validation_tools: { name: "Engineering DAQ & GUI", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN / UART / BLE / Wi-Fi / Ethernet\nReal-time signal analysis (up to 1 ms)\nEmbedded RAM scope & log analysis\nAutomated testing, tuning & measurement\nIntegrated dynamometer, DC source,\npower meter, torque sensor & scope", result: "", chipH: 174, activeSkills: ["s_cpp", "s_python"] },
   // 2016~2018 e-scooter 0->1 build; type: "Research" routes it to the right column - left column is full (480/532). `type` is not rendered on the card.
-  s_escooter_early: { name: "E-Scooter\n(NTUT master thesis)", type: "Research", app: "EV", year: "2016~2018", tags: ["12/48/96V"], desc: "MOSFET/GaN/SiC Circuit design/layout\nAssembly codebase\n(Infrastructure define, Memory layout)\nSVPWM, Six-step, OVM\n(Extern 1.5 times speed region)", result: "", chipH: 155, activeSkills: ["s_assembly", "s_svpwm", "s_ovm", "s_sixstep_onepulse", "s_powerstage", "s_peripheral", "s_mosfet", "s_gan", "s_sic"] }
+  s_escooter_early: { name: "Electric Scooter Drive", type: "Research", app: "EV", year: "2016–2018", tags: [], desc: "NTUT Master's Thesis\nPower electronics design & PCB layout\nAssembly firmware & memory layout\nSVPWM, six-step & overmodulation", result: "1.5× operating speed range", chipH: 155, activeSkills: ["s_assembly", "s_svpwm", "s_ovm", "s_sixstep_onepulse", "s_powerstage", "s_peripheral", "s_mosfet", "s_gan", "s_sic"] }
 };
 
 const PROJECT_DEFAULTS = JSON.parse(JSON.stringify(PROJECTS));
@@ -707,7 +707,7 @@ class Component extends DCLogic {
     if ((this.props.sortDirection || 'oldest-bottom') === 'newest-bottom') { leftIds.reverse(); rightIds.reverse(); }
     // Both columns distribute evenly from y=8 to the content ceiling; cards keep their chipH, gaps are equal within each column. (y 24 -> 8: 16px reclaimed from the removed section-label row.)
     const cardW = 352, cardH = 140, cardScale = 0.63, BOTTOM = 632;  // card<->tree gap 17 (card bottom -> ground line); tree untouched (see 20261208am/ap)
-    const cardHOf = id => PROJECTS[id].chipH || 84;
+    const cardHOf = id => { const p = PROJECTS[id]; const count = wrapText(p.desc, 284, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return Math.max(p.chipH || 84, 46 + (p.name.split('\n').length - 1)*19 + Math.max(0,count-1)*19 + 10); };
     const placeSide = (ids, left) => {
       const total = ids.reduce((s, id) => s + cardHOf(id), 0);
       const gap = ids.length > 1 ? Math.max(0, (BOTTOM - 8 - total) / (ids.length - 1)) : 0;
@@ -717,7 +717,7 @@ class Component extends DCLogic {
         const dc = drag['c:' + id] || { dx: 0, dy: 0 }, x = (left ? 22 : 526) + dc.dx;
         const y = yCursor;
         yCursor += cardHOf(id) + gap;
-        return { id, left, row, x, y: y + dc.dy, tipX: x + cardW / 2, tipY: y + dc.dy + cardH / 2 };
+        return { id, left, row, x, y: y + dc.dy, tipX: x + cardW / 2, tipY: y + dc.dy + cardHOf(id) / 2 };
       });
     };
     const briefs = [...placeSide(leftIds, true), ...placeSide(rightIds, false)];
@@ -742,7 +742,7 @@ class Component extends DCLogic {
         if (style === 'curved') d = `M${cx},${groundY} Q${cx},${busY} ${cx - 10},${busY} L${spine + 7},${busY} Q${spine},${busY} ${spine},${busY + 7} L${spine},${n.py - 7} Q${spine},${n.py} ${n.px},${n.py}`;
         else if (style === 'stepped') d = `M${cx},${groundY} L${cx},${busY} L${spine},${busY} L${spine},${n.py} L${n.px},${n.py}`;
         else {
-          const top = route?.y ?? groundY+18, bottom = Math.max(top,Math.min(n.py-4,route?.bottom ?? n.py-Math.abs(n.px-spine)));
+          const top = Math.max(groundY+4, Math.min(n.py-4, route?.y ?? groundY+18)), bottom = Math.max(top,Math.min(n.py-4,route?.bottom ?? n.py-Math.abs(n.px-spine)));
           d = `M${cx},${groundY}L${spine},${top}V${bottom}L${n.px},${n.py}`;
           const move = p => ({...route,x:Math.max(10,Math.min(n.px-6,cx+snap(p.x-cx))),y:Math.max(groundY+10,Math.min(bottom,snap(p.y)))});
           handle('r:'+n.id,spine,top,move,n.name+' upper junction');
@@ -757,15 +757,14 @@ class Component extends DCLogic {
       }
       else {
         // Inline details share a list; their short junctions stay clear of neighboring text.
-        d = style === 'curved' ? `M${n.px - 4},${n.py - 3}Q${n.px},${n.py - 3} ${n.px},${n.py}`
-          : style === 'stepped' ? `M${n.px - 4},${n.py - 3}H${n.px}V${n.py}` : `M${n.px - 4},${n.py - 3}L${n.px},${n.py}`;
+        return; // No disconnected decorative stubs for inline list entries.
       }
       els.push(h('path', { key: 'rl' + i, className: 'root-link' + (n.kind === 'root' ? ' category-root-link' : ''), d, stroke: accent, strokeWidth: n.kind === 'root' ? 1.6 : 1, opacity: dimB(n) ? 0.12 : n.kind === 'root' ? 0.65 : 0.4, fill: 'none', strokeLinecap: 'round' }));
       els.push(h('path', { key: 'rh' + i, className: 'root-hit', 'data-skill-id': n.id, d, stroke: 'transparent', strokeWidth: 9, fill: 'none', style: { cursor: 'pointer' }, onClick: e => { if (this.state.mode) return; e.stopPropagation(); if (!this.state.editMode) return; this.setState({ menu: { id: n.id, x: n.px, y: n.py } }); } }));
     });
     briefs.forEach((b, i) => {
       const pj = PROJECTS[b.id], active = sel === b.id, dim = sel && !active, dir = b.left ? -1 : 1;
-      const x = b.x + 12, y = b.y + 8, w = cardW - 24, chipH = pj.chipH || 84;
+      const x = b.x + 12, y = b.y, w = cardW - 24, chipH = cardHOf(b.id);
       // Tall traces occupy the inner lanes, so shorter routes never cross them.
       const gap = drag.laneSpacing?.gap || 10, lane = cx + dir * (8 + b.row * gap), portX = b.left ? x + w : x;
       const knee = Math.max(y+4, Math.min(groundY-10,drag['k:'+b.id]?.y ?? y+Math.abs(lane-portX)));
@@ -784,10 +783,10 @@ class Component extends DCLogic {
       const cardOpacity = dim ? 0.35 : 1;
       const nameLines = pj.name.split('\n');
       const nameLineH = 19;
-      const nameSize = Math.min(...nameLines.map(l => fitSize(l, 222, 17, true, 14)));
+      const nameSize = Math.min(...nameLines.map(l => fitSize(l, Math.max(120, 284 - estimateWidth(pj.year, 13.5) - 12), 17, true, 11)));
       const descSize = pj.chipH ? 13.5 : fitSize(pj.desc, 284, 14.5, false, 13);
       const bodyRaw = pj.result ? pj.desc + '\n' + pj.result : pj.desc;
-      const descLines = pj.chipH ? wrapText(bodyRaw, 284, descSize) : bodyRaw.split('\n');
+      const bodyLines = wrapText(pj.desc, 284, descSize); const resultLines = pj.result ? wrapText(pj.result, 270, descSize) : []; const descLines = [...bodyLines, ...resultLines];
       const descLineH = pj.chipH ? 19 : 0;
       const nameY = pj.chipH ? y + 26 : y + 31;
       const descY = pj.chipH ? y + 46 + (nameLines.length - 1) * nameLineH : y + 53;
@@ -798,7 +797,7 @@ class Component extends DCLogic {
         ...(pj.flag ? [h('text', { x: textX, y: y + 11, fontFamily: font, fontSize: 8, fontWeight: 700, letterSpacing: 1.8, fill: accent }, 'FLAGSHIP')] : []),
         h('text', { x: textX, y: nameY, fontFamily: font, fontSize: nameSize, fontWeight: 700, fill: '#263d35' }, nameLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? nameLineH : 0 }, line))),
         h('text', { x: textRight, y: nameY, textAnchor: 'end', fontFamily: font, fontSize: 13.5, fontWeight: 400, fill: '#617169' }, pj.year),
-        h('text', { x: textX, y: descY, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, descLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? descLineH : 0 }, line)))
+        h('text', { x: textX, y: descY, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, descLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? descLineH : 0, fontWeight: j >= bodyLines.length ? 700 : 400 }, line)))
       );
       els.push(card);
     });
