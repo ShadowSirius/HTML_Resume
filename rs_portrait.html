@@ -35,6 +35,7 @@ window.__standaloneAssetPromise=(async function(){
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23426a61'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Tahoma,sans-serif' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
 
 <style id="portrait-layout">
   html,body,#scr{background:#eef1ee !important;color:#34463d;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -47,17 +48,21 @@ window.__standaloneAssetPromise=(async function(){
   #editpanel *,#outlinepanel *,#projectpanel *,.branch-menu *{color:#34463d !important;border-color:#d4ddd7 !important}
   #editpanel input,#editpanel select,#editpanel button,#outlinepanel input,#outlinepanel textarea,#outlinepanel button,#projectpanel input,#projectpanel textarea,#projectpanel select,#projectpanel button,.branch-menu button{background:#f5f7f4 !important}
   #toolbar{flex-wrap:wrap;width:min(1100px,100%)}
-  #toolbar button{white-space:nowrap;font:600 12px Arial,sans-serif !important;min-height:32px}
+  #toolbar button{white-space:nowrap;font:600 12px Tahoma,sans-serif !important;min-height:32px}
   #projectpanel>button{padding:7px;border:1px solid #d4ddd7;border-radius:6px;cursor:pointer}
-  #toolbar>span{flex:1;min-width:180px;font:12px/1.3 Arial,sans-serif !important;color:#617169 !important}
+  #toolbar>span{flex:1;min-width:180px;font:12px/1.3 Tahoma,sans-serif !important;color:#617169 !important}
   #a4c{-webkit-text-size-adjust:100%;text-size-adjust:100%;contain:layout paint}
-  #a4c header{font-family:Arial,sans-serif !important;height:66px !important;min-height:66px !important;max-height:66px !important;padding:12px 24px !important;overflow:hidden;line-height:1}
-  #a4c header *{font-family:Arial,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  #a4c header>div:first-child>div:first-child{font:700 22px/24px Arial,sans-serif !important;white-space:nowrap}
-  #a4c header>div:first-child>div:last-child{font:500 11px/14px Arial,sans-serif !important;white-space:nowrap;margin-top:2px !important}
-  #a4c header>div:last-child{font:400 10.5px/13px Arial,sans-serif !important;white-space:nowrap}
+  #a4c header{font-family:Tahoma,sans-serif !important;height:66px !important;min-height:66px !important;max-height:66px !important;padding:12px 24px !important;overflow:hidden;line-height:1}
+  #a4c header *{font-family:Tahoma,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #a4c header>div:first-child>div:first-child{font:700 22px/24px Tahoma,sans-serif !important;white-space:nowrap}
+  #a4c header>div:first-child>div:last-child{font:500 13px/16px Tahoma,sans-serif !important;white-space:nowrap;margin-top:2px !important}
+  #a4c header>div:last-child{font:400 10.5px/13px Tahoma,sans-serif !important;white-space:nowrap}
   #a4c header a{white-space:nowrap}
-  .project-card:focus-visible,.skill-label:focus-visible{outline:2px solid #426a61;outline-offset:3px}
+  #focusstrip{background:white !important;border-color:#d4ddd7 !important;color:#34463d !important}
+  #focusstrip span{color:#8a9a90 !important}
+  .project-card:focus-visible,.skill-label:focus-visible,.skill-dot:focus-visible{outline:2px solid #426a61;outline-offset:3px}
+  @media (max-height:560px){ #scr{overflow:auto !important;height:auto !important;min-height:1000px} }
+  @media (max-width:900px){ #toolbar{gap:6px !important} #toolbar button{padding:6px 9px !important;font-size:11px !important} #toolbar>span{flex-basis:100%;order:3} }
   @media print{
     html,body,#scr{background:white !important;color:#172d27 !important}
     #vp{padding:0 !important;width:210mm !important;height:297mm !important}
@@ -66,13 +71,15 @@ window.__standaloneAssetPromise=(async function(){
     #a4c{width:194mm !important;height:281mm !important;background:white !important;transform:none !important}
     #a4c header{background:white !important;border-color:#879b90 !important}
     #a4c header *{color:#233e34 !important}
+    #focusstrip{background:white !important;border-color:#879b90 !important;color:#233e34 !important}
+    #focusstrip span{color:#6b7d72 !important}
     #treeSvg{background:white !important}
     #treeSvg text,#treeSvg circle,#treeSvg path,#treeSvg foreignObject,.project-card{opacity:1 !important;filter:none !important}
     .root-hit,.route-handle{display:none !important}
     #treeSvg text{fill:#24392f !important}
     #treeSvg .skill-label{stroke:white !important}
   }
-</style><title>Jay Huang | Engineering Skill Tree</title></head>
+</style><noscript><style>x-dc{display:none!important}</style></noscript><title>Jay Huang | Engineering Skill Tree</title></head>
 <body>
 
 <x-dc>
@@ -94,70 +101,73 @@ window.__standaloneAssetPromise=(async function(){
   }
 </style>
 </helmet>
-<div id="scr" style="height:100dvh;background:#000;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;overflow:hidden;font-family:system-ui,-apple-system,sans-serif">
+<div id="scr" style="height:1000px;background:#000;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;overflow:hidden;font-family:Tahoma,sans-serif">
   <div id="toolbar" style="display:flex;gap:10px;align-items:center">
-    <button sc-camel-on-click="{{ doPrint }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">⎙ Print / PDF</button>
+    <button sc-camel-on-click="{{ doPrint }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">⎙ Print / PDF</button>
+    <button sc-camel-on-click="{{ toggleEditMode }}" style-hover="border-color:#34d399;color:#34d399" style="background:#0f172a;border:1px solid #34d399;color:#34d399;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">{{ editModeLabel }}</button>
     <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
-      <button sc-camel-on-click="{{ clearSel }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">← Clear selection</button>
+      <button sc-camel-on-click="{{ clearSel }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">← Clear selection</button>
     </sc-if>
-    <sc-if value="{{ hasDrag }}" hint-placeholder-val="{{ false }}">
-      <button sc-camel-on-click="{{ resetPos }}" style-hover="border-color:#f87171;color:#f87171" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">↺ Reset positions</button>
+    <sc-if value="{{ editMode }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ hasDragEdit }}" hint-placeholder-val="{{ false }}">
+        <button sc-camel-on-click="{{ resetPos }}" style-hover="border-color:#f87171;color:#f87171" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">↺ Reset positions</button>
+      </sc-if>
+      <button sc-camel-on-click="{{ toggleOutline }}" style-hover="border-color:#7dd3fc;color:#7dd3fc" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">☰ 技能樹編輯</button>
+      <button sc-camel-on-click="{{ togglePanel }}" style-hover="border-color:#f0abfc;color:#f0abfc" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">✎ 編輯面板</button>
+      <button sc-camel-on-click="{{ loadResume }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">LOAD JSON</button>
+      <button sc-camel-on-click="{{ saveResumeDefault }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">SAVE AS DEFAULT</button>
+      <button sc-camel-on-click="{{ restoreResumeDefault }}" style-hover="border-color:#f87171;color:#f87171" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">RESTORE DEFAULT</button>
+      <button sc-camel-on-click="{{ exportResume }}" style-hover="border-color:#34d399;color:#34d399" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">SAVE JSON</button>
+      <button sc-camel-on-click="{{ toggleRouteEdit }}" style-hover="border-color:#f0abfc;color:#f0abfc" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">{{ routeEditLabel }}</button>
+      <button sc-camel-on-click="{{ toggleProjectPanel }}" style-hover="border-color:#fb7185;color:#fb7185" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px Tahoma,sans-serif">PROJECT EDITOR</button>
     </sc-if>
-    <button sc-camel-on-click="{{ toggleOutline }}" style-hover="border-color:#7dd3fc;color:#7dd3fc" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">☰ 技能樹編輯</button>
-    <button sc-camel-on-click="{{ togglePanel }}" style-hover="border-color:#f0abfc;color:#f0abfc" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">✎ 編輯面板</button>
-    <button sc-camel-on-click="{{ loadResume }}">LOAD JSON</button>
-    <button sc-camel-on-click="{{ saveResumeDefault }}">SAVE AS DEFAULT</button>
-    <button sc-camel-on-click="{{ restoreResumeDefault }}">RESTORE DEFAULT</button>
-    <button sc-camel-on-click="{{ exportResume }}" style-hover="border-color:#34d399;color:#34d399" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">SAVE JSON</button>
-    <button sc-camel-on-click="{{ toggleRouteEdit }}">{{ routeEditLabel }}</button>
-    <button sc-camel-on-click="{{ toggleProjectPanel }}" style-hover="border-color:#fb7185;color:#fb7185" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px 14px;border-radius:6px;cursor:pointer;font:600 12px ui-monospace,Menlo,monospace">PROJECT EDITOR</button>
-    <span style="font:500 11px ui-monospace,Menlo,monospace;color:#475569">Select a project to trace its skills · drag to arrange · right-drag to pan</span>
+    <span style="font:500 11px Tahoma,sans-serif;color:#475569">{{ hintText }}</span>
     <div style="display:flex;gap:6px;margin-left:auto;align-items:center">
-      <button sc-camel-on-click="{{ zoomOut }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;width:30px;height:30px;border-radius:6px;cursor:pointer;font:700 15px ui-monospace">−</button>
-      <button sc-camel-on-click="{{ zoomReset }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:0 10px;height:30px;border-radius:6px;cursor:pointer;font:600 11px ui-monospace">{{ zoomPct }}</button>
-      <button sc-camel-on-click="{{ zoomIn }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;width:30px;height:30px;border-radius:6px;cursor:pointer;font:700 15px ui-monospace">+</button>
+      <button sc-camel-on-click="{{ zoomOut }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;width:30px;height:30px;border-radius:6px;cursor:pointer;font:700 15px Tahoma">−</button>
+      <button sc-camel-on-click="{{ zoomReset }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:0 10px;height:30px;border-radius:6px;cursor:pointer;font:600 11px Tahoma">{{ zoomPct }}</button>
+      <button sc-camel-on-click="{{ zoomIn }}" style-hover="border-color:#38bdf8;color:#38bdf8" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;width:30px;height:30px;border-radius:6px;cursor:pointer;font:700 15px Tahoma">+</button>
     </div>
   </div>
   <sc-if value="{{ outlineOpen }}" hint-placeholder-val="{{ false }}">
-  <div id="outlinepanel" style="position:fixed;top:76px;right:18px;z-index:22;width:396px;max-height:calc(100vh - 100px);background:#0b1220;border:1px solid #334155;border-radius:10px;display:flex;flex-direction:column;box-shadow:0 12px 44px rgba(0,0,0,.65)">
+  <div id="outlinepanel" style="position:fixed;top:76px;right:18px;z-index:22;width:396px;max-height:900px;background:#0b1220;border:1px solid #334155;border-radius:10px;display:flex;flex-direction:column;box-shadow:0 12px 44px rgba(0,0,0,.65)">
     <div style="display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #1e293b">
-      <span style="font:700 10px ui-monospace,Menlo,monospace;color:#7dd3fc;letter-spacing:.12em">SKILL TREE</span>
-      <span style="font:500 10.5px ui-monospace;color:#64748b">{{ nodeCount }} nodes</span>
+      <span style="font:700 10px Tahoma,sans-serif;color:#7dd3fc;letter-spacing:.12em">SKILL TREE</span>
+      <span style="font:500 10.5px Tahoma;color:#64748b">{{ nodeCount }} nodes</span>
       <span style="flex:1"></span>
-      <button sc-camel-on-click="{{ resetOutline }}" style="background:none;border:1px solid #334155;color:#94a3b8;padding:4px 9px;border-radius:5px;cursor:pointer;font:600 10px ui-monospace">還原</button>
-      <button sc-camel-on-click="{{ toggleOutline }}" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 14px ui-monospace">✕</button>
+      <button sc-camel-on-click="{{ resetOutline }}" style="background:none;border:1px solid #334155;color:#94a3b8;padding:4px 9px;border-radius:5px;cursor:pointer;font:600 10px Tahoma">還原</button>
+      <button sc-camel-on-click="{{ toggleOutline }}" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 14px Tahoma">✕</button>
     </div>
     <div style="display:flex;align-items:center;gap:6px;padding:9px 13px;border-bottom:1px solid #1e293b">
-      <span style="font:600 9.5px ui-monospace;color:#64748b;letter-spacing:.08em">顯示層數</span>
+      <span style="font:600 9.5px Tahoma;color:#64748b;letter-spacing:.08em">顯示層數</span>
       <sc-for list="{{ depthChips }}" as="c" hint-placeholder-count="6">
-        <button sc-camel-on-click="{{ c.onPick }}" style="background:{{ c.bg }};color:{{ c.fg }};border:1px solid #334155;border-radius:20px;padding:3px 10px;cursor:pointer;font:700 10px ui-monospace">{{ c.label }}</button>
+        <button sc-camel-on-click="{{ c.onPick }}" style="background:{{ c.bg }};color:{{ c.fg }};border:1px solid #334155;border-radius:20px;padding:3px 10px;cursor:pointer;font:700 10px Tahoma">{{ c.label }}</button>
       </sc-for>
     </div>
     <div style="flex:1;overflow:auto;padding:7px 9px;display:flex;flex-direction:column;gap:2px;min-height:120px">
       <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
         <div style-hover="background:#131f36" style="display:flex;align-items:center;gap:4px;padding:1px 4px 1px {{ r.pad }};border-radius:5px">
           <span style="width:5px;height:5px;border-radius:50%;background:{{ r.color }};flex:none"></span>
-          <input value="{{ r.name }}" sc-camel-on-change="{{ r.onEdit }}" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:{{ r.color }};font-size:{{ r.size }};font-weight:{{ r.weight }};font-family:system-ui;padding:3px 2px">
+          <input value="{{ r.name }}" sc-camel-on-change="{{ r.onEdit }}" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:{{ r.color }};font-size:{{ r.size }};font-weight:{{ r.weight }};font-family:Tahoma;padding:3px 2px">
           <div style="display:flex;gap:1px;flex:none">
-            <button sc-camel-on-click="{{ r.out }}" title="升一層" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px ui-monospace;padding:2px 3px">◀</button>
-            <button sc-camel-on-click="{{ r.inn }}" title="降一層" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px ui-monospace;padding:2px 3px">▶</button>
-            <button sc-camel-on-click="{{ r.up }}" title="上移" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px ui-monospace;padding:2px 3px">▲</button>
-            <button sc-camel-on-click="{{ r.down }}" title="下移" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px ui-monospace;padding:2px 3px">▼</button>
-            <button sc-camel-on-click="{{ r.child }}" title="新增子項" style="background:none;border:none;color:#7dd3fc;cursor:pointer;font:700 11px ui-monospace;padding:2px 3px">＋</button>
-            <button sc-camel-on-click="{{ r.del }}" title="刪除（含子項）" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 10px ui-monospace;padding:2px 3px">✕</button>
+            <button sc-camel-on-click="{{ r.out }}" title="升一層" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px Tahoma;padding:2px 3px">◀</button>
+            <button sc-camel-on-click="{{ r.inn }}" title="降一層" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px Tahoma;padding:2px 3px">▶</button>
+            <button sc-camel-on-click="{{ r.up }}" title="上移" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px Tahoma;padding:2px 3px">▲</button>
+            <button sc-camel-on-click="{{ r.down }}" title="下移" style="background:none;border:none;color:#64748b;cursor:pointer;font:700 10px Tahoma;padding:2px 3px">▼</button>
+            <button sc-camel-on-click="{{ r.child }}" title="新增子項" style="background:none;border:none;color:#7dd3fc;cursor:pointer;font:700 11px Tahoma;padding:2px 3px">＋</button>
+            <button sc-camel-on-click="{{ r.del }}" title="刪除（含子項）" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 10px Tahoma;padding:2px 3px">✕</button>
           </div>
         </div>
       </sc-for>
     </div>
     <div style="border-top:1px solid #1e293b;padding:9px 11px;display:flex;flex-direction:column;gap:6px">
-      <span style="font:600 9.5px ui-monospace;color:#64748b;letter-spacing:.08em">純文字模式（縮排兩格＝下一層）</span>
-      <textarea value="{{ outlineText }}" sc-camel-on-change="{{ onOutline }}" spellcheck="false" style="height:132px;resize:vertical;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#cbd5e1;padding:8px;font:500 11px/1.5 ui-monospace,Menlo,monospace;outline:none;white-space:pre;overflow:auto"></textarea>
+      <span style="font:600 9.5px Tahoma;color:#64748b;letter-spacing:.08em">純文字模式（縮排兩格＝下一層）</span>
+      <textarea value="{{ outlineText }}" sc-camel-on-change="{{ onOutline }}" spellcheck="false" style="height:132px;resize:vertical;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#cbd5e1;padding:8px;font:500 11px/1.5 Tahoma,sans-serif;outline:none;white-space:pre;overflow:auto"></textarea>
     </div>
   </div>
   </sc-if>
   <sc-if value="{{ projectPanelOpen }}" hint-placeholder-val="{{ false }}">
-  <div id="projectpanel" style="position:fixed;top:76px;left:282px;z-index:21;width:310px;max-height:calc(100vh - 100px);overflow:auto;background:#0b1220;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 12px 40px rgba(0,0,0,.6)">
-    <div style="display:flex;align-items:center;gap:8px"><span style="font:700 10px ui-monospace;color:#fb7185;letter-spacing:.12em">PROJECT EDITOR</span><span style="flex:1"></span><button sc-camel-on-click="{{ toggleProjectPanel }}" style="background:none;border:none;color:#64748b;cursor:pointer">x</button></div>
+  <div id="projectpanel" style="position:fixed;top:76px;left:282px;z-index:21;width:310px;max-height:900px;overflow:auto;background:#0b1220;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 12px 40px rgba(0,0,0,.6)">
+    <div style="display:flex;align-items:center;gap:8px"><span style="font:700 10px Tahoma;color:#fb7185;letter-spacing:.12em">PROJECT EDITOR</span><span style="flex:1"></span><button sc-camel-on-click="{{ toggleProjectPanel }}" style="background:none;border:none;color:#64748b;cursor:pointer">x</button></div>
     <sc-raw-select value="{{ selectedProjectId }}" sc-camel-on-change="{{ pickProject }}" style="background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px"><sc-for list="{{ projectOptions }}" as="p" hint-placeholder-count="10"><option value="{{ p.id }}">{{ p.label }}</option></sc-for></sc-raw-select>
     <button sc-camel-on-click="{{ addProject }}">Add project</button>
     <button sc-camel-on-click="{{ deleteProject }}">Delete selected project</button>
@@ -174,40 +184,40 @@ window.__standaloneAssetPromise=(async function(){
       <option value="">Choose a skill to add…</option>
       <sc-for list="{{ availableProjectSkills }}" as="skill"><option value="{{ skill.id }}">{{ skill.label }}</option></sc-for>
     </sc-raw-select>
-    <textarea value="{{ projectSkillsText }}" sc-camel-on-change="{{ onProjectSkills }}" placeholder="Skill IDs, comma separated" style="height:82px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#c4b5fd;padding:7px;font:500 10px/1.4 ui-monospace;resize:vertical"></textarea>
-    <div style="font:500 9.5px/1.35 system-ui;color:#64748b">Auto-saved. Unknown skill IDs are ignored.</div>
+    <textarea value="{{ projectSkillsText }}" sc-camel-on-change="{{ onProjectSkills }}" placeholder="Skill IDs, comma separated" style="height:82px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#c4b5fd;padding:7px;font:500 10px/1.4 Tahoma;resize:vertical"></textarea>
+    <div style="font:500 9.5px/1.35 Tahoma;color:#64748b">Auto-saved. Unknown skill IDs are ignored.</div>
     <button sc-camel-on-click="{{ resetProject }}" style="background:#0f172a;border:1px solid #7f1d1d;color:#fca5a5;padding:7px;border-radius:6px;cursor:pointer">Reset selected project</button>
   </div>
   </sc-if>
   <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
-  <div id="editpanel" style="position:fixed;top:76px;left:18px;z-index:20;width:246px;max-height:calc(100vh - 100px);overflow:auto;background:#0b1220;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)">
-    <div style="font:700 10px ui-monospace,Menlo,monospace;color:#f0abfc;letter-spacing:.12em">MANUAL EDITOR</div>
-    <input value="{{ newName }}" sc-camel-on-change="{{ onName }}" placeholder="節點名稱 node name" style="background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px 9px;font:500 12px system-ui;outline:none">
-    <sc-raw-select value="{{ newCat }}" sc-camel-on-change="{{ onCat }}" style="background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px 9px;font:500 12px system-ui">
+  <div id="editpanel" style="position:fixed;top:76px;left:18px;z-index:20;width:246px;max-height:900px;overflow:auto;background:#0b1220;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)">
+    <div style="font:700 10px Tahoma,sans-serif;color:#f0abfc;letter-spacing:.12em">MANUAL EDITOR</div>
+    <input value="{{ newName }}" sc-camel-on-change="{{ onName }}" placeholder="節點名稱 node name" style="background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px 9px;font:500 12px Tahoma;outline:none">
+    <sc-raw-select value="{{ newCat }}" sc-camel-on-change="{{ onCat }}" style="background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px 9px;font:500 12px Tahoma">
       <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4"><option value="{{ c }}">{{ c }}</option></sc-for>
     </sc-raw-select>
     <div style="display:flex;gap:8px">
-      <button sc-camel-on-click="{{ setAdd }}" style="flex:1;background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:8px;border-radius:6px;cursor:pointer;font:700 11px ui-monospace">＋ 新增節點</button>
-      <button sc-camel-on-click="{{ setLink }}" style="flex:1;background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:8px;border-radius:6px;cursor:pointer;font:700 11px ui-monospace">／ 拉線</button>
+      <button sc-camel-on-click="{{ setAdd }}" style="flex:1;background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:8px;border-radius:6px;cursor:pointer;font:700 11px Tahoma">＋ 新增節點</button>
+      <button sc-camel-on-click="{{ setLink }}" style="flex:1;background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:8px;border-radius:6px;cursor:pointer;font:700 11px Tahoma">／ 拉線</button>
     </div>
-    <div style="font:500 10.5px/1.4 system-ui;color:#7c8ba5">模式：{{ mode }} · {{ modeHint }}</div>
+    <div style="font:500 10.5px/1.4 Tahoma;color:#7c8ba5">模式：{{ mode }} · {{ modeHint }}</div>
     <div style="height:1px;background:#1e293b"></div>
-    <div style="font:700 9.5px ui-monospace;color:#64748b;letter-spacing:.1em">NODES</div>
+    <div style="font:700 9.5px Tahoma;color:#64748b;letter-spacing:.1em">NODES</div>
     <sc-for list="{{ uNodes }}" as="n" hint-placeholder-count="2">
-      <div style="display:flex;align-items:center;gap:7px;font:500 11px system-ui;color:#cbd5e1">
+      <div style="display:flex;align-items:center;gap:7px;font:500 11px Tahoma;color:#cbd5e1">
         <span style="width:8px;height:8px;border-radius:50%;background:{{ n.color }};flex:none"></span>
         <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ n.name }}</span>
-        <button sc-camel-on-click="{{ n.del }}" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 12px ui-monospace">✕</button>
+        <button sc-camel-on-click="{{ n.del }}" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 12px Tahoma">✕</button>
       </div>
     </sc-for>
-    <div style="font:700 9.5px ui-monospace;color:#64748b;letter-spacing:.1em">LINKS</div>
+    <div style="font:700 9.5px Tahoma;color:#64748b;letter-spacing:.1em">LINKS</div>
     <sc-for list="{{ uLinks }}" as="l" hint-placeholder-count="2">
-      <div style="display:flex;align-items:center;gap:7px;font:500 10.5px system-ui;color:#cbd5e1">
+      <div style="display:flex;align-items:center;gap:7px;font:500 10.5px Tahoma;color:#cbd5e1">
         <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.text }}</span>
-        <button sc-camel-on-click="{{ l.del }}" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 12px ui-monospace">✕</button>
+        <button sc-camel-on-click="{{ l.del }}" style="background:none;border:none;color:#f87171;cursor:pointer;font:700 12px Tahoma">✕</button>
       </div>
     </sc-for>
-    <button sc-camel-on-click="{{ clearAll }}" style-hover="border-color:#f87171;color:#f87171" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px;border-radius:6px;cursor:pointer;font:600 11px ui-monospace">清除全部手動內容</button>
+    <button sc-camel-on-click="{{ clearAll }}" style-hover="border-color:#f87171;color:#f87171" style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:7px;border-radius:6px;cursor:pointer;font:600 11px Tahoma">清除全部手動內容</button>
   </div>
   </sc-if>
   <div id="vp" sc-camel-on-wheel="{{ onWheel }}" sc-camel-on-context-menu="{{ onContextMenu }}" sc-camel-on-pointer-down="{{ onPanStart }}" sc-camel-on-pointer-move="{{ onPanMove }}" sc-camel-on-pointer-up="{{ onPanEnd }}" sc-camel-on-pointer-leave="{{ onPanEnd }}" style="{{ vpStyle }}">
@@ -216,20 +226,21 @@ window.__standaloneAssetPromise=(async function(){
   <div id="a4c" style="{{ containerStyle }}">
     <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 24px">
       <div>
-        <div style="font:700 22px system-ui;color:#fff;letter-spacing:-.5px">Jay Huang</div>
-        <div style="font:500 11px ui-monospace,Menlo,monospace;color:#38bdf8;margin-top:2px">// High-Performance Motor Control &amp; Embedded Systems</div>
+        <div style="font:700 22px Tahoma;color:#fff;letter-spacing:-.5px">Jay Huang</div>
+        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Motor Control &amp; Power Electronics Engineer</div>
       </div>
-      <div style="display:flex;gap:18px;align-items:center;font:400 10.5px system-ui;color:#94a3b8">
+      <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
         <div style="display:flex;flex-direction:column;gap:3px">
           <div> <a href="mailto:jay.huang@email.com">jay.huang@email.com</a></div>
           <div> +886 912 345 678</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:3px;border-left:1px solid #334155;padding-left:18px">
           <div> Taipei, Taiwan</div>
-          <div> <a href="#">linkedin.com/in/jayhuang</a></div>
+          <div> <span>linkedin.com/in/jayhuang</span></div>
         </div>
       </div>
     </header>
+    <div id="focusstrip" style="flex:none;background:#0f172a;border-bottom:1px solid #334155;padding:5px 24px;font:600 12px Tahoma,sans-serif;letter-spacing:1px;color:#7dd3fc;white-space:nowrap;overflow:hidden">10+ Years Engineering / 5+ Years Product Development<span style="color:#334155"> · </span>Embedded Systems<span style="color:#334155"> · </span>Electric Drives<span style="color:#334155"> · </span>Power Conversion<span style="color:#334155"> · </span>Digital Twin</div>
     <div style="flex:1;position:relative;background:#0f172a;min-height:0">
       {{ viz }}
     </div>
@@ -239,99 +250,133 @@ window.__standaloneAssetPromise=(async function(){
   </div>
 </div>
 </x-dc>
+<noscript>
+<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef1ee;color:#34463d;font-family:Tahoma,sans-serif;z-index:9999;padding:24px;text-align:center;line-height:1.7">此互動履歷需要啟用 JavaScript。<br>This interactive résumé requires JavaScript.</div>
+</noscript>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:794,&quot;height&quot;:1123},&quot;rootStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;straight&quot;,&quot;curved&quot;,&quot;stepped&quot;],&quot;default&quot;:&quot;straight&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Roots&quot;},&quot;sortDirection&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;oldest-bottom&quot;,&quot;newest-bottom&quot;],&quot;default&quot;:&quot;oldest-bottom&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showSubskillLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Roots&quot;}}">
 const SKILL_DATA = {
   name: "Skills Ecosystem", children: [
-    { name: "Embedded Firmware", id: "s_firmware", children: [
-      { name: "Languages", id: "s_language", children: [
-        { name: "Assembly", id: "s_assembly" }, { name: "C", id: "s_c" }
-      ]},
-      { name: "MCU Platforms", id: "s_mcu", children: [
-        { name: "TI-DSP", id: "s_ti_dsp" }, { name: "Renesas", id: "s_renesas" }, { name: "Microchip", id: "s_microchip" }, { name: "ST", id: "s_st" }, { name: "NXP", id: "s_nxp" }
-      ]},
-      { name: "Embedded Functions", id: "s_function", children: [
-        { name: "Embedded System", id: "s_embedded_system_skill" },
-        { name: "Bootloader", id: "s_bootloader" },
-        { name: "Communication", id: "s_communication", children: [
-          { name: "SPI", id: "s_spi" }, { name: "UART", id: "s_uart" },
-          { name: "CAN", id: "s_can", children: [{ name: "ISO15762", id: "s_iso15762" }, { name: "ISO14230", id: "s_iso14230" }] }
-        ]}
-      ]}
-    ]},
-    { name: "Control & Power Conversion", id: "s_controller", children: [
-      { name: "Engine Control", id: "s_enginecontrol" },
-      { name: "DC Bus", id: "s_dc_bus", children: [{ name: "PAM", id: "s_pam" }, { name: "CV/CC", id: "s_cv_cc" }] },
-      { name: "Grid / AC Load", id: "s_grid_ac_load", children: [{ name: "MPPT", id: "s_mppt" }, { name: "PFC", id: "s_pfc" }, { name: "Droop Control", id: "s_droopcontrol" }] },
+    { name: "Control Algorithms", id: "s_controller", children: [
       { name: "Motor Control", id: "s_motorcontrol", children: [
-        { name: "Capless", id: "s_capless" }, { name: "Speed Control", id: "s_speed_control" }, { name: "Position Control", id: "s_position_control" },
-        { name: "MTPA", id: "s_mtpa" }, { name: "Flux Weakening", id: "s_fluxweakening" }, { name: "\u03b8v Control", id: "s__v_control" },
-        { name: "FOC", id: "s_foc" }, { name: "V/F", id: "s_v_f" }, { name: "I/F", id: "s_i_f" }
+        { name: "Capless", id: "s_capless" }, { name: "Speed Control (15krpm)", id: "s_speed_control" }, { name: "Position Control", id: "s_position_control" },
+        { name: "MTPA/MTPV", id: "s_mtpa" }, { name: "Field Weakening", id: "s_fluxweakening" },
+        { name: "FOC", id: "s_foc" }, { name: "\u03b8v Control", id: "s__v_control" }, { name: "I/F", id: "s_i_f" }, { name: "V/F", id: "s_v_f" },
+        { name: "Six-step current control", id: "s_sixstep_current" }, { name: "Voltage-phase control", id: "s_voltage_phase" }, { name: "Interleaved modulation", id: "s_interleaved" }
       ]},
-      { name: "Position Sensing", id: "s_positionsensor", children: [
-        { name: "Sensorless / Back-EMF", id: "s_sensorless" }, { name: "Hall Sensor", id: "s_hallsensor" },
-        { name: "Encoder", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
+      { name: "Position Sensing & Estimation", id: "s_positionsensor", children: [
+        { name: "Sensorless (Back-EMF)", id: "s_sensorless", children: [
+          { name: "Sliding Mode Observer", id: "s_slidingmode" }, { name: "Extended EMF", id: "s_extending_emf" }
+        ]},
+        { name: "Hall Sensor", id: "s_hallsensor" }, { name: "MR sensor", id: "s_mr_sensor" }, { name: "Encoder (Optical, Magnetic)", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
       ]},
       { name: "Modulation", id: "s_modulation", children: [
         { name: "SPWM", id: "s_spwm" }, { name: "SVPWM", id: "s_svpwm" }, { name: "DPWM1", id: "s_dpwm1" },
-        { name: "DPWM Min", id: "s_dpwm_min" }, { name: "Six-Step / One-Pulse", id: "s_sixstep_onepulse" }
+        { name: "DPWM_Min", id: "s_dpwm_min" }, { name: "Sixstep/Onepulse", id: "s_sixstep_onepulse" }, { name: "OVM", id: "s_ovm" }
+      ]},
+      { name: "Controllers", id: "s_control_methods", children: [{ name: "PID", id: "s_pid" }, { name: "PR", id: "s_pr" }, { name: "LQR", id: "s_lqr" }, { name: "2P2Z", id: "s_2p2z" }] },
+      { name: "DC bus", id: "s_dc_bus", children: [{ name: "PAM (Dynamic boost)", id: "s_pam" }, { name: "CV/CC", id: "s_cv_cc" }, { name: "Current ripple minimization", id: "s_ripple_minimization" }] },
+      { name: "Grid", id: "s_grid_ac_load", children: [
+        { name: "PFC", id: "s_pfc" }, { name: "Droop Control", id: "s_droopcontrol" }, { name: "Virtual impedance", id: "s_virtual_impedance" },
+        { name: "PLL", id: "s_pll", children: [
+          { name: "QPLL", id: "s_qpll" }, { name: "SRF", id: "s_srf_pll" }, { name: "SOGI", id: "s_sogi" }
+        ]}
+      ]},
+      { name: "Domain", id: "s_pv", children: [
+        { name: "MPPT(PV)", id: "s_mppt" },
+        { name: "Swing back(ISG, Compressor)", id: "s_swing_back" },
+        { name: "CVT Slip control(EV)", id: "s_cvt_slip" },
+        { name: "Hill Hold / Cruise (EV)", id: "s_hill_cruise" },
+        { name: "Engine control", id: "s_enginecontrol" }
       ]}
     ]},
-    { name: "Hardware & Test Systems", id: "s_hardware", children: [
-      { name: "Motor Types", id: "s_motor_type", children: [
-        { name: "PMSM", id: "s_pmsm" }, { name: "IM", id: "s_im" }, { name: "Six-Phase PMSM", id: "s_two_segment_pmsm_six_phase_pmsm_" },
-        { name: "PMASynRM", id: "s_pmasynrm" }, { name: "SynRM", id: "s_synrm" }
+    { name: "Firmware & Software", id: "s_firmware", children: [
+      { name: "Code", id: "s_code", children: [
+        { name: "Language", id: "s_language", children: [
+          { name: "Assembly", id: "s_assembly" },
+          { name: "C", id: "s_c" },
+          { name: "C++", id: "s_cpp" },
+          { name: "Python", id: "s_python" }
+        ]},
+        { name: "Software Quality", id: "s_quality", children: [
+          { name: "Static Analysis", id: "s_staticanalysis", children: [{ name: "MISRA C", id: "s_polyspace" }] },
+          { name: "Dynamic Analysis", id: "s_dynamicanalysis", children: [
+          { name: "MATLAB Coverage", id: "s_matlab_coverage" },
+          { name: "MATLAB Test", id: "s_matlab_test" }
+        ]}
+        ]},
+        { name: "Version Control", id: "s_version_control", children: [
+          { name: "Git (CLI + VS Code)", id: "s_git" },
+          { name: "EWM (Rational Team Concert)", id: "s_ewm" }
+        ]}
       ]},
-      { name: "Power Components", id: "s_component", children: [
+      { name: "MCU (ARM, DSP, RISC-V)", id: "s_mcu", children: [
+        { name: "TI", id: "s_ti_dsp" }, { name: "Renesas", id: "s_renesas" }, { name: "ST", id: "s_st" }, { name: "Microchip", id: "s_microchip" }, { name: "NXP", id: "s_nxp" }, { name: "GD", id: "s_gd" }, { name: "ESP32", id: "s_esp32" }
+      ]},
+      { name: "Application Functions", id: "s_function", children: [
+        { name: "Bootloader", id: "s_bootloader" }, { name: "OTA", id: "s_ota" },
+        { name: "Communication", id: "s_communication", children: [
+          { name: "SPI", id: "s_spi" }, { name: "SCI/USART", id: "s_uart" },
+          { name: "CAN", id: "s_can", children: [
+            { name: "ISO 15765-2 (DoCAN)", id: "s_iso15762" }, { name: "ISO 14229/14230 (UDS/KWP2000)", id: "s_iso14230" }, { name: "VESC", id: "s_vesc" }
+          ]}
+        ]}
+      ]},
+      { name: "Process", id: "s_process", children: [
+        { name: "ISO 26262 (training)", id: "s_iso26262" }, { name: "ASPICE (training)", id: "s_aspice" }
+      ]},
+      { name: "GUI", id: "s_gui_tools", children: [
+        { name: "Debug tool (C/C++, ImGui)", id: "s_debug_tool" },
+        { name: "Programmer CLI", id: "s_programmer_cli" }
+      ]}
+    ]},
+    { name: "Hardware", id: "s_hardware", children: [
+      { name: "Motor Types", id: "s_motor_type", children: [
+        { name: "PMSM(Three/Six Phase)", id: "s_pmsm" }, { name: "SynRM", id: "s_synrm" },
+        { name: "PMASynRM", id: "s_pmasynrm" }, { name: "IM", id: "s_im" }
+      ]},
+      { name: "Component", id: "s_component", children: [
         { name: "IGBT", id: "s_igbt" }, { name: "MOSFET", id: "s_mosfet" }, { name: "GaN", id: "s_gan" }, { name: "SiC", id: "s_sic" }
       ]},
-      { name: "Hardware Layout", id: "s_layout", children: [{ name: "Peripheral", id: "s_peripheral" }, { name: "Power Stage", id: "s_powerstage" }] },
-      { name: "Dynamometer", id: "s_dyno", children: [
-        { name: "Active Load", id: "s_activeload", children: [{ name: "Yaskawa", id: "s_yaskawa" }, { name: "YL", id: "s_yl" }, { name: "Delta", id: "s_delta" }, { name: "Siemens", id: "s_siemens" }] },
-        { name: "Passive Load (EM Brake)", id: "s_passiveload" },
-        { name: "Shaft Alignment", id: "s_shafts_alignment", children: [{ name: "Dial Indicator", id: "s_dial_indicator" }, { name: "Laser Alignment", id: "s_laser_alignment_tool" }] }
+      { name: "Layout", id: "s_layout", children: [{ name: "Peripheral(4-layer)", id: "s_peripheral" }, { name: "Powerstage(PCB, Al-based)", id: "s_powerstage" }] },
+      { name: "Dyno", id: "s_dyno", children: [
+        { name: "ActiveLoad", id: "s_activeload", children: [{ name: "Yaskawa", id: "s_yaskawa" }, { name: "YL", id: "s_yl" }, { name: "Delta", id: "s_delta" }, { name: "Siemens", id: "s_siemens" }] },
+        { name: "PassiveLoad", id: "s_passiveload", children: [{ name: "EM Brake", id: "s_em_brake" }] },
+        { name: "Shaft Alignment", id: "s_shafts_alignment", children: [{ name: "Dial Indicator", id: "s_dial_indicator" }, { name: "Laser Alignment Tool", id: "s_laser_alignment_tool" }] }
       ]},
       { name: "Measurement", id: "s_measurement", children: [
-        { name: "Motor Characteristics (R, L, Ke, Kt, J)", id: "s_motor_characteristic" },
-        { name: "System / Circuit (Bode, FFT)", id: "s_system_circuit_characteristic" }
+        { name: "Motor Characteristic", id: "s_motor_characteristic", children: [{ name: "R, L, Ke, Kt, J…", id: "s_motor_parameters" }] },
+        { name: "System/Circuit Characteristic", id: "s_system_circuit_characteristic", children: [{ name: "Bode, FFT, Spectra analysis", id: "s_bode_fft_spectra" }] }
       ]}
     ]},
-    { name: "Modelling & Digital Twin", id: "s_digital_twins", children: [
-      { name: "System Modelling", id: "s_system", children: [{ name: "Ansys Twins", id: "s_ansys_twins" }, { name: "MATLAB", id: "s_matlab" }] },
-      { name: "Circuit Modelling", id: "s_circuit", children: [{ name: "Ansys Q3D", id: "s_ansys_q3d" }, { name: "SIMetrix", id: "s_simetrix" }, { name: "PSpice", id: "s_pspice" }, { name: "PSIM", id: "s_psim" }] }
-    ]},
-    { name: "AI Engineering", id: "s_code", children: [
-      { name: "Analysis Automation", id: "s_quality", children: [
-        { name: "Dynamic Analysis (MATLAB)", id: "s_dynamicanalysis" }, { name: "Python & GUI", id: "s_python" }
-      ]}
-    ]},
-    { name: "Engineering Process & Standards", id: "s_training", children: [
-      { name: "Standards", id: "s_standards", children: [{ name: "ISO 26262", id: "s_iso26262" }, { name: "ASPICE", id: "s_aspice" }] },
-      { name: "Static Analysis (Polyspace)", id: "s_staticanalysis" }
+    { name: "Digital Twins", id: "s_digital_twins", children: [
+      { name: "System", id: "s_system", children: [{ name: "Ansys-Twins", id: "s_ansys_twins" }, { name: "Matlab", id: "s_matlab" }] },
+      { name: "Circuit", id: "s_circuit", children: [{ name: "Ansys-Q3D", id: "s_ansys_q3d" }, { name: "Simetrix", id: "s_simetrix" }, { name: "PSPICE", id: "s_pspice" }, { name: "PSIM", id: "s_psim" }] },
+      { name: "SIL", id: "s_sil" }
     ]}
   ]
 };
 
 const PROJECTS = {
-  s_pmasynrm: { name: "PMASynRM", type: "Research", app: "Motor", year: "2019", tags: ["620V", "4.5kW", "PhD"], desc: "Non-rare-earth PM-assisted SynRM", result: "\u03b8v control cuts torque ripple", activeSkills: ["s_fluxweakening", "s_foc", "s_mtpa", "s_matlab", "s_ansys_twins", "s__v_control"] },
-  s_two_segment_pmsm: { name: "Two-segment PMSM", type: "Research", app: "Motor", year: "2018", tags: ["Six-Phase"], desc: "Fault-tolerant six-phase PMSM", result: "Fault-tolerant six-phase control", activeSkills: ["s_mtpa", "s_fluxweakening", "s_foc", "s_svpwm", "s_two_segment_pmsm_six_phase_pmsm_"] },
-  s_generator: { name: "Generator", type: "Product", app: "Generator", year: "2016", tags: ["3.2kW", "THDv 0.8%"], desc: "Portable low-THD engine generator", result: "THDv below 0.8%", activeSkills: ["s_c", "s_matlab", "s_cv_cc", "s_droopcontrol", "s_pmsm"] },
-  s_pv_inverter: { name: "PV Inverter", type: "Product", app: "Grid", year: "2017", tags: ["Grid-tie"], desc: "Solar PV grid-tie inverter, MPPT", result: "99.5% MPPT efficiency", activeSkills: ["s_c", "s_pfc", "s_mppt"] },
-  s_isg: { name: "ISG Controller", type: "Product", app: "EV", year: "2020", tags: ["100A", "4kW", "12krpm"], desc: "Automotive ISG, CAN diagnostics", result: "Passed 100A at 12krpm", activeSkills: ["s_c", "s_bootloader", "s_iso14230", "s_matlab", "s_cv_cc", "s_iso15762", "s_assembly", "s_pmsm"] },
-  s_range_extended_e_scooter: { name: "Range-Ext E-Scooter", type: "Product", app: "EV", year: "2021", tags: ["3kW"], desc: "Range-extended e-scooter drive", result: "3kW, validated vs Ansys Twins", activeSkills: ["s_powerstage", "s_matlab", "s_peripheral", "s_ansys_twins", "s_cv_cc", "s_assembly", "s_enginecontrol", "s_pmsm"] },
-  s_escooter: { name: "E-Scooter", type: "Product", app: "EV", year: "2022", tags: ["6kW"], desc: "Mass-production 6kW scooter drive", result: "Cost-down on a lower-end MCU", activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm"] },
-  s_dynamicboost_dcac: { name: "DynamicBoost + DCAC", type: "Product", app: "EV", year: "2022", tags: ["12kW"], desc: "12kW boost + DC-AC converter", result: "High-density power stage", activeSkills: ["s_powerstage", "s_pmsm", "s_svpwm"] },
-  s_embedded_system: { name: "Embedded System", type: "Product", app: "Infra", year: "2020", tags: ["From-scratch"], desc: "Embedded base layer from scratch", result: "Reusable linker scripts + IVT", activeSkills: ["s_assembly", "s_c", "s_bootloader"] },
-  s_refrigerator: { name: "Refrigerator", type: "Product", app: "Appliance", year: "2023", tags: ["Compressor"], desc: "Sensorless compressor drive", result: "High efficiency at low speed", activeSkills: ["s_c", "s_pmsm", "s_sensorless"] }
+  s_pmasynrm: { name: "PM-Assisted SynRM", type: "Research", app: "Motor", year: "2018–2020", tags: [], desc: "2020 MOST paper\nY–Delta winding connection\nElectromagnetic–system co-simulation", result: "680 V / 4.5 kW SiC power stage design", chipH: 117, activeSkills: ["s_fluxweakening", "s_foc", "s_mtpa", "s_matlab", "s_ansys_twins"] },
+  s_two_segment_pmsm: { name: "Six-Phase PMSM", type: "Research", app: "Motor", year: "2019–2020", tags: [], desc: "DC-link capacitance reduction\nInterleaved modulation strategy\nElectromagnetic–system co-simulation", result: "Up to 50% current ripple reduction", chipH: 117, activeSkills: ["s_mtpa", "s_fluxweakening", "s_foc", "s_svpwm", "s_pmsm"] },
+  s_generator: { name: "Portable Generator", type: "Product", app: "Generator", year: "2023–2025", tags: [], desc: "Engine–generator inverter control\nSensorless operation & flying start\nGrid-forming / grid-following\nCommunication-free paralleling", result: "Near-zero no-load circulating current\nTHD < 1% at rated R/L loads", chipH: 155, activeSkills: ["s_c", "s_matlab", "s_cv_cc", "s_droopcontrol", "s_pmsm", "s_sensorless"] },
+  s_pv_inverter: { name: "Grid-Connected PV Inverter", type: "Research", app: "Grid", year: "2013–2015", tags: [], desc: "KUAS Senior Project\nGrid-following control & MPPT", result: "Voltage THD: 2%", chipH: 98, activeSkills: ["s_c", "s_pfc", "s_mppt"] },
+  s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020–2021", tags: [], desc: "Engine–generator coordinated control", result: "No-load to rated-load step in 100 ms", chipH: 79, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
+  s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwingback, cranking & CC/CV\nHill-hold & CVT slip mitigation", result: "Road-tested / ARAI-certified applications\n1 MP · 1 EVT · 1 Patent", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762"] },
+  s_refrigerator: { name: "Refrigeration Motor Drive", type: "Product", app: "Appliance", year: "2023", tags: [], desc: "Sensorless compressor drive\nCapacitor-less control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
+  s_validation_tools: { name: "Engineering DAQ & GUI", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN / UART / BLE / Wi-Fi / Ethernet\nReal-time signal analysis (up to 1 ms)\nEmbedded RAM scope & log analysis\nAutomated testing, tuning & measurement\nIntegrated dynamometer, DC source,\npower meter, torque sensor & scope", result: "", chipH: 174, activeSkills: ["s_cpp", "s_python"] },
+  // 2016~2018 e-scooter 0->1 build; type: "Research" routes it to the right column - left column is full (480/532). `type` is not rendered on the card.
+  s_escooter_early: { name: "Electric Scooter Drive", type: "Research", app: "EV", year: "2016–2018", tags: [], desc: "NTUT Master's Thesis\nPower electronics design & PCB layout\nAssembly firmware & memory layout\nSVPWM, six-step & overmodulation", result: "1.5× operating speed range", chipH: 155, activeSkills: ["s_assembly", "s_svpwm", "s_ovm", "s_sixstep_onepulse", "s_powerstage", "s_peripheral", "s_mosfet", "s_gan", "s_sic"] }
 };
 
 const PROJECT_DEFAULTS = JSON.parse(JSON.stringify(PROJECTS));
 const TIMELINE = [
   { time: "PhD", projects: ["s_pmasynrm", "s_two_segment_pmsm"] },
   { time: "Master", projects: ["s_generator", "s_pv_inverter"] },
-  { time: "Industry", projects: ["s_isg", "s_range_extended_e_scooter", "s_escooter", "s_dynamicboost_dcac", "s_embedded_system", "s_refrigerator"] }
+  { time: "Industry", projects: ["s_range_extended_e_scooter", "s_escooter", "s_escooter_early", "s_refrigerator", "s_validation_tools"] }
 ];
 
-const CAT = { "Embedded Firmware": "#38bdf8", "Control & Power Conversion": "#fb7185", "Hardware & Test Systems": "#34d399", "Modelling & Digital Twin": "#a78bfa", "AI Engineering": "#f0abfc", "Engineering Process & Standards": "#fbbf24" };
+const CAT = { "Control Algorithms": "#fb7185", "Firmware & Software": "#38bdf8", "Hardware": "#34d399", "Digital Twins": "#a78bfa" };
 const ERA = { Master: "#34d399", PhD: "#a78bfa", Industry: "#38bdf8" };
 const RIB = { 2: 0.5, 3: 0.55, 4: 0.6, 5: 0.6, 6: 0.6 };
 const PAGE_W = 210 * 96 / 25.4;
@@ -358,12 +403,14 @@ class Component extends DCLogic {
     try {
       const legacy = localStorage.getItem("resumeTreeOutlineV1");
       if (legacy && !localStorage.getItem("resumeTreeOutlineV1Backup")) localStorage.setItem("resumeTreeOutlineV1Backup", legacy);
-      outline = localStorage.getItem("resumeTreeOutlineV2") ?? loaded?.editor.outline ?? null;
+      outline = localStorage.getItem("resumeTreeOutlineV6") ?? loaded?.editor.outline ?? null;
     } catch (e) {}
+    let editMode = false;
+    try { editMode = localStorage.getItem("resumeTreeEditModeV1") === "1"; } catch (e) {}
     this.state = { selected: null, drag: d, linkStyle: ls, menu: null, zoom: 1, panX: 0, panY: 0,
       mode: null, custom: cu, linkFrom: null, newName: "", newCat: "Embedded Firmware", panelOpen: false, projectPanelOpen: false, projectTick: 0,
       outline,
-      outlineOpen: false, focusLine: null, maxDepth: 99, fit: 1, panning: false };
+      outlineOpen: false, focusLine: null, maxDepth: 99, fit: 1, panning: false, editMode };
   }
   // ---------- outline text <-> skill tree ----------
   serializeTree(n) {
@@ -445,7 +492,7 @@ class Component extends DCLogic {
     lines.splice(i, end - i);
     this.setOutline(lines.join("\n"));
   }
-  setOutline(t) { try { localStorage.setItem("resumeTreeOutlineV2", t); } catch (e) {} this.setState({ outline: t }); }
+  setOutline(t) { try { localStorage.setItem("resumeTreeOutlineV6", t); } catch (e) {} this.setState({ outline: t }); }
   fitPage = () => {
     const vp = document.getElementById("vp");
     if (!vp || !vp.clientHeight) return;
@@ -463,7 +510,7 @@ class Component extends DCLogic {
   addLink(a, b) { const c = { nodes: this.state.custom.nodes, links: [...this.state.custom.links, { a, b }] }; this.saveCustom(c); this.setState({ custom: c }); }
   delNode(id) { const c = { nodes: this.state.custom.nodes.filter(n => n.id !== id), links: this.state.custom.links.filter(l => l.a !== "u:" + id && l.b !== "u:" + id) }; this.saveCustom(c); this.setState({ custom: c }); }
   delLink(i) { const c = { nodes: this.state.custom.nodes, links: this.state.custom.links.filter((_, k) => k !== i) }; this.saveCustom(c); this.setState({ custom: c }); }
-  clearCustom() { const c = { nodes: [], links: [] }; this.saveCustom(c); this.setState({ custom: c, linkFrom: null }); }
+  clearCustom() { if (!window.confirm('清除全部手動建立的節點與連線？此動作無法復原。\nDelete ALL manually created nodes and links? This cannot be undone.')) return; const c = { nodes: [], links: [] }; this.saveCustom(c); this.setState({ custom: c, linkFrom: null }); }
   canvasClick(e) {
     const svg = e.currentTarget;
     if (this._didDrag) { this._didDrag = false; return; }
@@ -489,8 +536,17 @@ class Component extends DCLogic {
     window.addEventListener("orientationchange", this.fitPage);
     const vp = document.getElementById("vp");
     if (vp && window.ResizeObserver) { this._ro = new ResizeObserver(this.fitPage); this._ro.observe(vp); }
+    this._onKey = (e) => {
+      if (e.key !== "Escape") return;
+      const t = e.target, tag = t && t.tagName;
+      const typing = !!t && (/^(INPUT|TEXTAREA|SELECT)$/.test(tag || "") || t.isContentEditable);
+      this.setState(s => typing
+        ? { menu: null }
+        : { menu: null, outlineOpen: false, panelOpen: false, projectPanelOpen: false, selected: null, linkFrom: null, mode: null });
+    };
+    window.addEventListener("keydown", this._onKey);
   }
-  componentWillUnmount() { window.removeEventListener("beforeprint", this._before); window.removeEventListener("afterprint", this._after); window.removeEventListener("resize", this.fitPage); if (window.visualViewport) window.visualViewport.removeEventListener("resize", this.fitPage); window.removeEventListener("orientationchange", this.fitPage); if (this._ro) this._ro.disconnect(); }
+  componentWillUnmount() { window.removeEventListener("beforeprint", this._before); window.removeEventListener("afterprint", this._after); window.removeEventListener("resize", this.fitPage); if (window.visualViewport) window.visualViewport.removeEventListener("resize", this.fitPage); window.removeEventListener("orientationchange", this.fitPage); if (this._ro) this._ro.disconnect(); window.removeEventListener("keydown", this._onKey); }
 
   eraOf(id) { const t = TIMELINE.find(e => e.projects.includes(id)); return t ? t.time : "Industry"; }
 
@@ -512,7 +568,7 @@ class Component extends DCLogic {
   }
   dragMove(e) { if (this._routeDrag) { this.routeMove(e); return; } if (!this._drag) return; const pt = this.svgPt(e.currentTarget, e); if (Math.abs(pt.x - this._drag.sx) + Math.abs(pt.y - this._drag.sy) > 2.5) this._drag.moved = true; const dx = this._drag.ox + (pt.x - this._drag.sx), dy = this._drag.oy + (pt.y - this._drag.sy), key = this._drag.key; this.setState(st => ({ drag: { ...st.drag, [key]: { dx, dy } } })); }
   dragEnd() { if (this._routeDrag) { this._routeDrag = null; try { localStorage.setItem("resumeTreeDragV1", JSON.stringify(this.state.drag || {})); } catch(e) {} } if (this._drag) { this._didDrag = this._drag.moved; this._drag = null; if (this._didDrag) { try { localStorage.setItem("resumeTreeDragV1", JSON.stringify(this.state.drag || {})); } catch (e) {} } } }
-  resetPositions() { try { localStorage.setItem("resumeTreeDragV1","{}"); localStorage.setItem("resumeTreeLinkStyleV1","{}"); } catch (e) {} this.setState({ drag: {}, linkStyle: {}, menu: null }); }
+  resetPositions() { if (!window.confirm('清除所有拖曳過的位置與線條樣式，回到預設排版？\nClear all dragged positions and line styles, restoring the default layout?')) return; try { localStorage.setItem("resumeTreeDragV1","{}"); localStorage.setItem("resumeTreeLinkStyleV1","{}"); } catch (e) {} this.setState({ drag: {}, linkStyle: {}, menu: null }); }
   setZoom(z, ox, oy) {
     z = Math.max(0.4, Math.min(3, z));
     this.setState(st => {
@@ -537,13 +593,16 @@ class Component extends DCLogic {
   setLinkStyle(id, style) { this.setState(st => { const ls = { ...st.linkStyle }; if (style) ls[id] = style; else delete ls[id]; try { localStorage.setItem("resumeTreeLinkStyleV1", JSON.stringify(ls)); } catch (e) {} return { linkStyle: ls, menu: null }; }); }
 
   buildViz() {
-    const h = React.createElement, W = 900, H = 1260, cx = 450, groundY = 860;
+    // ponytail: H trimmed to tree bottom (~1074 + margin) so print/screen stop showing dead space below the tree.
+  const h = React.createElement, W = 900, H = 1200, cx = 450, groundY = 649;
     const printing = !!this.state.printing, sel = printing ? null : this.state.selected;
-    const font = 'Arial, sans-serif', fs = 15.5, lineH = 18.5;
+    const font = 'Tahoma, sans-serif', fs = 13.6, lineH = 14.6;
     const glyphUnit = ch => { if (/\s/.test(ch)) return .30; if (/[ilI1.,'`:;|!]/.test(ch)) return .30; if (/[MW@#%&]/.test(ch)) return .90; if (/[A-Z0-9]/.test(ch)) return .64; return ch.charCodeAt(0) > 255 ? 1.0 : .54; };
     const estimateWidth = (s, size = fs, bold = false) => [...String(s)].reduce((sum, ch) => sum + glyphUnit(ch), 0) * size * (bold ? 1.05 : 1) * 1.04;
     const widthOf = (s, bold = false) => estimateWidth(s, fs, bold);
     const fitSize = (s, maxWidth, size, bold = false, minSize = 12) => Math.max(minSize, Math.min(size, size * maxWidth / Math.max(1, estimateWidth(s, size, bold))));
+    // Wrap a long description into lines that fit maxWidth at the given size (only for per-card chipH overrides). Embedded \n forces a line break.
+    const wrapText = (s, maxWidth, size) => { const out = []; for (const seg of s.split('\n')) { const words = seg.split(' '); let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (estimateWidth(t, size, false) <= maxWidth || !cur) cur = t; else { out.push(cur); cur = w; } } if (cur) out.push(cur); } return out; };
     const wrap = (s, width, bold = false) => {
       const lines = []; let line = '';
       String(s).split(/\s+/).forEach(word => {
@@ -555,7 +614,9 @@ class Component extends DCLogic {
     };
     const bNodes = [], bLinks = [], TREE = this.visibleTree();
     // ponytail: three compact columns fit the current inventory; additions need a print-fit check.
-    const colY = [groundY + 34, groundY + 34, groundY + 34];
+    const colY = [groundY + 26, groundY + 26, groundY + 26];
+    const colCount = [0, 0, 0];
+    const dividers = [];
     const add = (data, x, y, parent, cat, kind, lines) => {
       // Layout metadata belongs to copies: parent links must never pollute exported skill data.
       const n = { ...data, px: x, py: y, parent, cat, kind, lines, gen: parent ? parent.gen + 1 : 1 };
@@ -564,15 +625,22 @@ class Component extends DCLogic {
     const place = (parent, left, right, start) => {
       const x0 = left + 16;
       let x = x0, y = start;
+      const CHILD_INDENT = 11;
       const flow = (data, p, rib) => {
         const group = !!data.children?.length;
-        const lines = wrap(data.name + (group ? ':' : ''), right - x0 - 9, group);
+        // Indent one step per hierarchy level: root's children +12, grandchildren +24, etc.
+        const depth = (p.gen || 1);
+        const ind = depth * CHILD_INDENT;
+        const startX = x0 + ind;
+        const lines = wrap(data.name + (group ? ':' : ''), right - startX - 9, group);
         const width = Math.max(...lines.map(s => widthOf(s, group))) + 15;
-        if (x > x0 && (x + width > right || lines.length > 1)) { x = x0; y += lineH; }
+        if (x > startX && ((x + width > right || lines.length > 1) || (group && depth >= 2))) { x = startX; y += lineH; }
         const n = add(data, x, y, p, parent.cat, group ? 'group' : 'terminal', lines);
         n.rib = rib;
         x += width;
-        if (lines.length > 1) { x = x0; y += lines.length * lineH; }
+        if (lines.length > 1) { x = startX; y += lines.length * lineH; }
+        // A group label gets its own line; its children start one level deeper.
+        if (group) { x = startX + CHILD_INDENT; y += lineH; }
         (data.children || []).forEach(child => flow(child, n, false));
       };
       (parent.children || []).forEach(data => {
@@ -583,6 +651,8 @@ class Component extends DCLogic {
     };
     (TREE.children || []).forEach((cat, i) => {
       const col = colY.indexOf(Math.min(...colY)), left = 20 + col * 294, right = left + 282, top = colY[col];
+      if (colCount[col] > 0) dividers.push({ col, top });
+      colCount[col]++;
       const lines = wrap(cat.name, right - left - 22, true);
       const n = add(cat, left + 6, top, null, cat.name, 'root', lines);
       n.spineX = left - 2;
@@ -598,14 +668,36 @@ class Component extends DCLogic {
     const hiSet = new Set(), ancSet = new Set();
     if (actSet) bNodes.forEach(n => { if (actSet.has(n.id)) { hiSet.add(n); let p = n.parent; while (p) { ancSet.add(p); p = p.parent; } } });
     const dimB = n => actSet && !hiSet.has(n) && !ancSet.has(n);
-    let order = Object.keys(PROJECTS).sort((a, b) => parseInt(PROJECTS[a].year) - parseInt(PROJECTS[b].year));
-    if ((this.props.sortDirection || 'oldest-bottom') === 'newest-bottom') order.reverse();
-    const cardW = 352, cardH = 140, rowGap = Math.min(148, 740 / Math.max(1, Math.ceil(order.length / 2))), cardScale = Math.min(1, rowGap / 148);
-    const briefs = order.map((id, k) => {
-      const left = k % 2 === 0, row = Math.ceil(order.length / 2) - 1 - Math.floor(k / 2);
-      const dc = drag['c:' + id] || { dx: 0, dy: 0 }, x = (left ? 22 : 526) + dc.dx, y = 52 + row * rowGap + (left ? 0 : 48 * cardScale) + dc.dy;
-      return { id, left, row, x, y, tipX: x + cardW / 2, tipY: y + cardH / 2 };
-    });
+    const byYearDesc = (a, b) => parseInt(PROJECTS[b].year) - parseInt(PROJECTS[a].year);
+    // Left column = product/industry cards, right column = research cards (type === 'Research'); top->bottom, newest first.
+    const leftIds = Object.keys(PROJECTS).filter(id => PROJECTS[id].type !== 'Research').sort(byYearDesc);
+    const rightIds = Object.keys(PROJECTS).filter(id => PROJECTS[id].type === 'Research').sort(byYearDesc);
+    // User-pinned to the top of its column: EV (left).
+    for (const [ids, side] of [[leftIds, 's_escooter']]) {
+      const i = ids.indexOf(side);
+      if (i > 0) ids.unshift(...ids.splice(i, 1));
+    }
+    // GUI card (s_validation_tools) is pinned to the penultimate slot of the left column (user request).
+    const evtId = 's_validation_tools';
+    const evtIdx = leftIds.indexOf(evtId);
+    if (evtIdx >= 0 && leftIds.length >= 2) { leftIds.splice(evtIdx, 1); leftIds.splice(leftIds.length - 1, 0, evtId); }
+    if ((this.props.sortDirection || 'oldest-bottom') === 'newest-bottom') { leftIds.reverse(); rightIds.reverse(); }
+    // Both columns distribute evenly from y=8 to the content ceiling; cards keep their chipH, gaps are equal within each column. (y 24 -> 8: 16px reclaimed from the removed section-label row.)
+    const cardW = 352, cardH = 140, cardScale = 0.63, BOTTOM = 644;  // card<->tree gap 19 -> 5; height given to in-card line-height (16 -> 19 since 20261208am)
+    const cardHOf = id => PROJECTS[id].chipH || 84;
+    const placeSide = (ids, left) => {
+      const total = ids.reduce((s, id) => s + cardHOf(id), 0);
+      const gap = ids.length > 1 ? Math.max(0, (BOTTOM - 8 - total) / (ids.length - 1)) : 0;
+      let yCursor = 8;
+      return ids.map((id, k) => {
+        const row = k;
+        const dc = drag['c:' + id] || { dx: 0, dy: 0 }, x = (left ? 22 : 526) + dc.dx;
+        const y = yCursor;
+        yCursor += cardHOf(id) + gap;
+        return { id, left, row, x, y: y + dc.dy, tipX: x + cardW / 2, tipY: y + dc.dy + cardH / 2 };
+      });
+    };
+    const briefs = [...placeSide(leftIds, true), ...placeSide(rightIds, false)];
     const els = [], ink = '#71877e', accent = '#426a61';
     const handles = [], snap = v => Math.round(v / 10) * 10;
     const handle = (key, x, y, move, label) => {
@@ -617,8 +709,7 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
-    els.push(h('text', { key: 'section', x: 24, y: 16, fontFamily: font, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, fill: accent }, 'PROJECT CANOPY'));
-    els.push(h('text', { key: 'roots', x: 876, y: groundY - 12, textAnchor: 'end', fontFamily: font, fontSize: 12, fontWeight: 700, letterSpacing: 1.5, fill: accent }, 'SKILL ROOTS'));
+    dividers.forEach((d, k) => { const dl = 20 + d.col * 294; els.push(h('line', { key: 'coldiv' + k, x1: dl + 6, x2: dl + 276, y1: d.top - 7, y2: d.top - 7, stroke: ink, strokeWidth: 1, strokeDasharray: '5 5', opacity: 0.4 })); });
     const gStyle = this.props.rootStyle || 'straight', lStyle = this.state.linkStyle || {};
     bLinks.forEach((n, i) => {
       const p = n.parent, sx = p ? p.px : cx, sy = p ? p.py + 6 : groundY, style = lStyle[n.id] || gStyle;
@@ -647,48 +738,54 @@ class Component extends DCLogic {
           : style === 'stepped' ? `M${n.px - 4},${n.py - 3}H${n.px}V${n.py}` : `M${n.px - 4},${n.py - 3}L${n.px},${n.py}`;
       }
       els.push(h('path', { key: 'rl' + i, className: 'root-link' + (n.kind === 'root' ? ' category-root-link' : ''), d, stroke: accent, strokeWidth: n.kind === 'root' ? 1.6 : 1, opacity: dimB(n) ? 0.12 : n.kind === 'root' ? 0.65 : 0.4, fill: 'none', strokeLinecap: 'round' }));
-      els.push(h('path', { key: 'rh' + i, className: 'root-hit', 'data-skill-id': n.id, d, stroke: 'transparent', strokeWidth: 9, fill: 'none', style: { cursor: 'pointer' }, onClick: e => { if (this.state.mode) return; e.stopPropagation(); this.setState({ menu: { id: n.id, x: n.px, y: n.py } }); } }));
+      els.push(h('path', { key: 'rh' + i, className: 'root-hit', 'data-skill-id': n.id, d, stroke: 'transparent', strokeWidth: 9, fill: 'none', style: { cursor: 'pointer' }, onClick: e => { if (this.state.mode) return; e.stopPropagation(); if (!this.state.editMode) return; this.setState({ menu: { id: n.id, x: n.px, y: n.py } }); } }));
     });
     briefs.forEach((b, i) => {
       const pj = PROJECTS[b.id], active = sel === b.id, dim = sel && !active, dir = b.left ? -1 : 1;
-      const x = b.x + 12, y = b.y + 8, w = cardW - 24, chipH = 124 * cardScale;
+      const x = b.x + 12, y = b.y + 8, w = cardW - 24, chipH = pj.chipH || 84;
       // Tall traces occupy the inner lanes, so shorter routes never cross them.
       const gap = drag.laneSpacing?.gap || 10, lane = cx + dir * (8 + b.row * gap), portX = b.left ? x + w : x;
       const knee = Math.max(y+4, Math.min(groundY-10,drag['k:'+b.id]?.y ?? y+Math.abs(lane-portX)));
       const branch = `M${lane},${groundY}V${knee}L${portX},${y}`;
       handle('k:'+b.id,lane,knee,p=>({y:Math.max(y+4,Math.min(groundY-10,snap(p.y)))}),pj.name+' bend');
       handle('laneSpacing',lane,groundY,p=>({gap:Math.max(8,Math.min(14,Math.round((Math.abs(p.x-cx)-8)/Math.max(1,b.row))))}),pj.name+' lane spacing');
-      handle('c:'+b.id,portX,y,p=>({dx:Math.max(b.left?-22:-146,Math.min(b.left?146:22,snap(p.x-portX+(drag['c:'+b.id]?.dx||0)))),dy:Math.max(-b.y+24,Math.min(groundY-chipH-b.y-16,snap(p.y-y+(drag['c:'+b.id]?.dy||0))))}),pj.name+' attachment');
-      els.push(h('path', { key: 'br' + i, className: 'project-branch', 'data-project-id':b.id, d: branch, stroke: active ? accent : ink, strokeWidth: active ? 3 : 2, fill: 'none', strokeLinejoin:'round', opacity: dim ? 0.2 : 1 }));
+      handle('c:'+b.id,portX,y,p=>({dx:Math.max(b.left?-22:-146,Math.min(b.left?146:22,snap(p.x-portX+(drag['c:'+b.id]?.dx||0)))),dy:Math.max(-b.y+8,Math.min(groundY-chipH-b.y-16,snap(p.y-y+(drag['c:'+b.id]?.dy||0))))}),pj.name+' attachment');
+      els.push(h('path', { key: 'br' + i, className: 'project-branch', 'data-project-id':b.id, d: branch, stroke: active ? accent : ink, strokeWidth: active ? 3 : 2, fill: 'none', strokeLinejoin:'round', opacity: dim ? 0.2 : active ? 1 : 0.5 }));
       const d = `M${x},${y}H${x+w}V${y+chipH}H${x}Z`;
-      els.push(h('path', { key: 'chip' + i, className: 'project-chip', 'data-project-id':b.id, d, fill: active ? '#eff5f1' : '#fff', stroke: active ? accent : '#a4b5ad', strokeWidth: active ? 2 : 1, opacity: dim ? 0.35 : 1 }));
+      const flag = !!pj.flag;
+      els.push(h('path', { key: 'chip' + i, className: 'project-chip' + (flag ? ' flagship-chip' : ''), 'data-project-id':b.id, d, fill: active ? '#eff5f1' : flag ? '#f4f8f5' : '#fff', stroke: active ? accent : flag ? '#426a61' : '#a4b5ad', strokeWidth: active ? 2 : flag ? 1.5 : 1, strokeOpacity: (!active && flag) ? 0.8 : 1, opacity: dim ? 0.35 : 1 }));
+      if (flag) els.push(h('rect', { key: 'flagbar' + i, className: 'flagship-bar', x: x + 1.5, y: y + 8, width: 3.5, height: chipH - 16, rx: 1.75, fill: accent, opacity: dim ? 0.35 : 0.9 }));
       const portRatio = Math.min(.5,Math.SQRT2*10/Math.hypot(lane-portX,knee-y));
       els.push(h('circle', {key:'port'+i,className:'project-port',cx:portX+(lane-portX)*portRatio,cy:y+(knee-y)*portRatio,r:4,fill:accent,opacity:dim?.25:1}));
       const toggle = e => { e.stopPropagation(); if (this._didDrag) { this._didDrag = false; return; } this.setState(s => ({ selected: s.selected === b.id ? null : b.id, menu: null })); };
       const textX = x + 22, textRight = x + w - 18;
       const cardOpacity = dim ? 0.35 : 1;
-      const nameSize = fitSize(pj.name, 222, 18, true, 13.5);
-      const descSize = fitSize(pj.desc, 284, 17.5, false, 12.5);
-      const resultSize = fitSize(pj.result, 284, 18.5, true, 12.5);
-      const cardTransform = `translate(0 ${y + 12}) scale(1 ${cardScale}) translate(0 ${-(y + 12)})`;
-      const card = h('g', { className: 'project-card', 'data-project-id': b.id, role: 'button', tabIndex: 0, 'aria-pressed': active, 'aria-label': pj.name + ': ' + pj.result,
+      const nameSize = fitSize(pj.name, Math.max(120, 284 - estimateWidth(pj.year, 13.5) - 12), 17, true, 11);
+      const descSize = pj.chipH ? 13.5 : fitSize(pj.desc, 284, 14.5, false, 13);
+      const bodyRaw = pj.result ? pj.desc + '\n' + pj.result : pj.desc;
+      const bodyLines = wrapText(pj.desc, 284, descSize); const resultLines = pj.result ? wrapText(pj.result, 270, descSize) : []; const descLines = [...bodyLines, ...resultLines];
+      const descLineH = 19;
+      const nameY = pj.chipH ? y + 26 : y + 31;
+      const descY = pj.chipH ? y + 46 : y + 53;
+      const resultLabel = pj.name + ': ' + bodyRaw.replace(/\n/g, ', ');
+      const card = h('g', { className: 'project-card', 'data-project-id': b.id, role: 'button', tabIndex: 0, 'aria-pressed': active, 'aria-label': resultLabel,
         onPointerDown: e => this.dragStart(e, 'c:' + b.id), onClick: toggle, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } },
-        transform: cardTransform, opacity: cardOpacity, style: { cursor: CURSOR_PAN, touchAction: 'none' } },
-        h('text', { x: textX, y: y + 38, fontFamily: font, fontSize: nameSize, fontWeight: 700, fill: '#263d35' }, pj.name),
-        h('text', { x: textRight, y: y + 38, textAnchor: 'end', fontFamily: font, fontSize: 16, fontWeight: 400, fill: '#617169' }, pj.year),
-        h('text', { x: textX, y: y + 66, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, pj.desc),
-        h('text', { x: textX, y: y + 94, fontFamily: font, fontSize: resultSize, fontWeight: 700, fill: accent }, pj.result)
+        opacity: cardOpacity, style: { cursor: CURSOR_PAN, touchAction: 'none' } },
+        ...(pj.flag ? [h('text', { x: textX, y: y + 11, fontFamily: font, fontSize: 8, fontWeight: 700, letterSpacing: 1.8, fill: accent }, 'FLAGSHIP')] : []),
+        h('text', { x: textX, y: nameY, fontFamily: font, fontSize: nameSize, fontWeight: 700, fill: '#263d35' }, pj.name),
+        h('text', { x: textRight, y: nameY, textAnchor: 'end', fontFamily: font, fontSize: 13.5, fontWeight: 400, fill: '#617169' }, pj.year),
+        h('text', { x: textX, y: descY, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, descLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? descLineH : 0, fontWeight: j >= bodyLines.length ? 700 : 400 }, line)))
       );
       els.push(card);
     });
     bNodes.forEach((n, i) => {
-      const opacity = dimB(n) ? 0.23 : 1, color = accent;
-      const open = e => { if (this.state.mode) return; e.stopPropagation(); if (this._didDrag) { this._didDrag = false; return; } const keyboard = e.type === 'keydown'; this.setState({ menu: { id: n.id, x: n.px, y: n.py } }, () => { if (keyboard) requestAnimationFrame(() => document.querySelector('.branch-menu button')?.focus()); }); };
+      const opacity = dimB(n) ? 0.23 : 1;
+      const open = e => { if (this.state.mode) return; e.stopPropagation(); if (!this.state.editMode) return; if (this._didDrag) { this._didDrag = false; return; } const keyboard = e.type === 'keydown'; this.setState({ menu: { id: n.id, x: n.px, y: n.py } }, () => { if (keyboard) requestAnimationFrame(() => document.querySelector('.branch-menu button')?.focus()); }); };
       const keyboard = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } };
       const moveNode = e => this.state.routeEdit ? this.routeStart(e,'n:'+n.id,p=>({dx:cx+snap(p.x-cx)-n.px+(drag['n:'+n.id]?.dx||0),dy:Math.max(groundY+10,Math.min(H-10,snap(p.y)))-n.py+(drag['n:'+n.id]?.dy||0)})) : this.dragStart(e,'n:'+n.id);
-      els.push(h('circle', { key: 'bn' + i, className: 'skill-dot', 'data-skill-id': n.id, cx: n.px, cy: n.py, r: n.kind === 'root' ? 5 : n.kind === 'group' ? 3.6 : 2.6, fill: color, opacity, filter: printing ? 'none' : 'url(#nodeGlow)', onPointerDown: moveNode, onClick: open, style: { cursor: CURSOR_PAN } }));
+      els.push(h('circle', { key: 'bn' + i, className: 'skill-dot', 'data-skill-id': n.id, cx: n.px, cy: n.py, r: 2.6, fill: "#34463d", opacity, filter: printing ? 'none' : 'url(#nodeGlow)', onPointerDown: moveNode, onClick: open, onKeyDown: keyboard, tabIndex: this.state.editMode ? 0 : undefined, role: this.state.editMode ? 'button' : undefined, 'aria-label': this.state.editMode ? n.name + ': branch style' : undefined, style: { cursor: CURSOR_PAN } }));
       if (!printing && this.props.showSubskillLabels === false && n.gen >= 3) return;
-      els.push(h('text', { ...baseT, key: 'bt' + i, className: 'skill-label', 'data-skill-id': n.id, x: n.px + 9, y: n.py + 5, fontSize: fs, fontWeight: n.kind === 'terminal' ? 400 : 700, fill: n.kind === 'terminal' ? '#34463d' : color, strokeWidth: 2, opacity, role: 'button', tabIndex: 0, 'aria-label': n.name + ': branch style', onKeyDown: keyboard, onClick: open, onPointerDown: e => this.dragStart(e, 'n:' + n.id), style: { cursor: CURSOR_PAN } }, n.lines.map((line, j) => h('tspan', { key: j, x: n.px + 9, dy: j ? lineH : 0 }, line))));
+      els.push(h('text', { ...baseT, key: 'bt' + i, className: 'skill-label', 'data-skill-id': n.id, x: n.px + 9, y: n.py + 5, fontSize: fs, fontWeight: 400, fill: '#34463d', strokeWidth: 2, opacity, role: this.state.editMode ? 'button' : undefined, tabIndex: this.state.editMode ? 0 : undefined, 'aria-label': this.state.editMode ? n.name + ': branch style' : undefined, onKeyDown: keyboard, onClick: open, onPointerDown: e => this.dragStart(e, 'n:' + n.id), style: { cursor: CURSOR_PAN } }, n.lines.map((line, j) => h('tspan', { key: j, x: n.px + 9, dy: j ? lineH : 0 }, line))));
     });
     // ---------- manual editor: position registry, custom links + nodes ----------
     this._pos = {};
@@ -708,7 +805,7 @@ class Component extends DCLogic {
         stroke: "#f0abfc", strokeWidth: 1.6, strokeOpacity: 0.85, fill: "none", strokeLinecap: "round", strokeDasharray: "5 4" }));
       els.push(h("path", { key: "clh" + i, d: `M${a.x},${a.y} C${mx},${a.y} ${mx},${b2.y} ${b2.x},${b2.y}`,
         stroke: "transparent", strokeWidth: 12, fill: "none", className: "custom-link-hit", style: { cursor: "pointer" },
-        onClick: e => { e.stopPropagation(); this.delLink(i); } }));
+        onClick: e => { e.stopPropagation(); if (!this.state.editMode) return; this.delLink(i); } }));
     });
     cnodes.forEach((n, i) => {
       const isFrom = this.state.linkFrom === "u:" + n.id;
@@ -725,15 +822,15 @@ class Component extends DCLogic {
 
     // per-link style picker menu
     const menu = this.state.menu;
-    if (menu && !printing) {
+    if (menu && !printing && this.state.editMode) {
       const cur = (this.state.linkStyle || {})[menu.id] || (this.props.rootStyle || "straight");
       const opts = [["curved", "曲線 Curved"], ["straight", "直線 Straight"], ["stepped", "階梯 Stepped"]];
       const mw = 132, mh = 30 + opts.length * 26, mx = Math.max(6, Math.min(W - mw - 6, menu.x - mw / 2)), my = Math.max(6, Math.min(H - mh - 6, menu.y + 8));
       els.push(h("foreignObject", { key: "menu", x: mx, y: my, width: mw, height: mh, style: { overflow: "visible" } },
-        h("div", { className: "branch-menu", onClick: e => e.stopPropagation(), style: { fontFamily: "ui-monospace,Menlo,monospace", background: "#0b1220", border: "1px solid #334155", borderRadius: "8px", padding: "6px", boxShadow: "0 8px 24px rgba(0,0,0,.5)" } },
-          h("div", { style: { font: "700 9px ui-monospace", color: "#64748b", letterSpacing: ".08em", padding: "2px 4px 5px" } }, "LINE STYLE"),
+        h("div", { className: "branch-menu", onClick: e => e.stopPropagation(), style: { fontFamily: "Tahoma,sans-serif", background: "#0b1220", border: "1px solid #334155", borderRadius: "8px", padding: "6px", boxShadow: "0 8px 24px rgba(0,0,0,.5)" } },
+          h("div", { style: { font: "700 9px Tahoma", color: "#64748b", letterSpacing: ".08em", padding: "2px 4px 5px" } }, "LINE STYLE"),
           ...opts.map(([v, lbl]) => h("button", { type: "button", key: v, onClick: e => { e.stopPropagation(); this.setLinkStyle(menu.id, v); },
-            style: { display: "flex", width: "100%", border: 0, alignItems: "center", gap: "6px", cursor: "pointer", padding: "4px 6px", borderRadius: "5px", font: "600 10px system-ui", color: v === cur ? "#38bdf8" : "#cbd5e1", background: v === cur ? "rgba(56,189,248,.12)" : "transparent" } },
+            style: { display: "flex", width: "100%", border: 0, alignItems: "center", gap: "6px", cursor: "pointer", padding: "4px 6px", borderRadius: "5px", font: "600 10px Tahoma", color: v === cur ? "#38bdf8" : "#cbd5e1", background: v === cur ? "rgba(56,189,248,.12)" : "transparent" } },
             h("span", { style: { width: "10px" } }, v === cur ? "✓" : ""), lbl))
         )
       ));
@@ -769,9 +866,10 @@ class Component extends DCLogic {
     if (!Object.values(e.linkStyle).every(x=>['straight','stepped','curved'].includes(x))) fail();
     return data;
   }
-  applyResume(data) {
+  applyResume(data, confirmMsg) {
+    if (!window.confirm(confirmMsg || '載入此 JSON 會覆蓋目前瀏覽器內儲存的所有編輯內容，並重新載入頁面。\nLoading this JSON will overwrite all edits saved in this browser and reload the page.\n\n確定繼續？ Continue?')) return;
     this.validateResume(data);
-    const keys = ['resumeTreeLoadedV1','resumeTreeProjectsV1','resumeTreeDragV1','resumeTreeLinkStyleV1','resumeTreeCustomV1','resumeTreeOutlineV2'];
+    const keys = ['resumeTreeLoadedV1','resumeTreeProjectsV1','resumeTreeDragV1','resumeTreeLinkStyleV1','resumeTreeCustomV1','resumeTreeOutlineV6'];
     const before = keys.map(k=>localStorage.getItem(k));
     try {
       localStorage.setItem(keys[0],JSON.stringify(data));
@@ -784,22 +882,23 @@ class Component extends DCLogic {
   }
   loadResume() {
     const input = document.createElement('input'); input.type='file'; input.accept='.json,application/json';
-    input.onchange = async () => { const file=input.files[0]; if(!file) return; try { if(file.size>2000000) throw new Error('JSON file must be smaller than 2 MB.'); this.applyResume(JSON.parse(await file.text())); } catch(e) { alert('Load failed: '+e.message); } };
+    input.onchange = async () => { const file=input.files[0]; if(!file) return; try { if(file.size>2000000) throw new Error('JSON file must be smaller than 2 MB.'); this.applyResume(JSON.parse(await file.text()), '載入此 JSON 會覆蓋目前瀏覽器內儲存的所有編輯內容，並重新載入頁面。\nLoading this JSON will overwrite all edits saved in this browser and reload the page.\n\n確定繼續？ Continue?'); } catch(e) { alert('載入失敗 / Load failed: '+e.message); } };
     input.click();
   }
   saveResumeDefault() {
+    if (!window.confirm('將目前的內容儲存為預設？已儲存的預設會被覆蓋。\nSave current content as the default? The previously saved default will be overwritten.')) return;
     try { const data=this.validateResume(this.resumeSnapshot()); localStorage.setItem('resumeTreeDefaultV1',JSON.stringify(data)); this.setState({storageMessage:'Default saved in this browser. Use Restore default to return to it.'}); }
-    catch(e) { alert('Save default failed: '+e.message); }
+    catch(e) { alert('儲存預設失敗 / Save default failed: '+e.message); }
   }
   restoreResumeDefault() {
-    try { const saved=localStorage.getItem('resumeTreeDefaultV1'); if(!saved) throw new Error('No saved default yet.'); this.applyResume(JSON.parse(saved)); }
-    catch(e) { alert('Restore failed: '+e.message); }
+    try { const saved=localStorage.getItem('resumeTreeDefaultV1'); if(!saved) throw new Error('No saved default yet.'); this.applyResume(JSON.parse(saved), '還原預設會覆蓋目前瀏覽器內儲存的所有編輯內容，並重新載入頁面。\nRestoring the default will overwrite all edits saved in this browser and reload the page.\n\n確定繼續？ Continue?'); }
+    catch(e) { alert('還原預設失敗 / Restore failed: '+e.message); }
   }
 
   allSkillIds() { const ids = new Set(); (function walk(n) { if (n.id) ids.add(n.id); (n.children || []).forEach(walk); })(SKILL_DATA); return ids; }
   persistProjects() { const out = {}; Object.keys(PROJECTS).forEach(id => { const p = PROJECTS[id], d = PROJECT_DEFAULTS[id] || {}; if (["name","year","desc","result","activeSkills"].some(k => JSON.stringify(p[k]) !== JSON.stringify(d[k]))) out[id] = { name:p.name, year:p.year, desc:p.desc, result:p.result, activeSkills:p.activeSkills }; }); Object.keys(PROJECT_DEFAULTS).forEach(id => { if (!PROJECTS[id]) out[id] = null; }); try { localStorage.setItem("resumeTreeProjectsV1", JSON.stringify(out)); } catch (e) {} }
   updateProject(id, field, value) { if (!PROJECTS[id]) return; if (field === "activeSkills") { const known = this.allSkillIds(); value = [...new Set(String(value).split(/[,\s]+/).filter(x => known.has(x)))]; } PROJECTS[id][field] = value; this.persistProjects(); this.setState(s => ({ projectTick: s.projectTick + 1 })); }
-  resetProject(id) { if (!PROJECTS[id] || !PROJECT_DEFAULTS[id]) return; Object.assign(PROJECTS[id], JSON.parse(JSON.stringify(PROJECT_DEFAULTS[id]))); this.persistProjects(); this.setState(s => ({ projectTick: s.projectTick + 1 })); }
+  resetProject(id) { if (!PROJECTS[id] || !PROJECT_DEFAULTS[id]) return; if (!window.confirm('將此專案還原為預設內容？你對此專案的修改會遺失。\nReset this project to its default? Your changes to this project will be lost.')) return; Object.assign(PROJECTS[id], JSON.parse(JSON.stringify(PROJECT_DEFAULTS[id]))); this.persistProjects(); this.setState(s => ({ projectTick: s.projectTick + 1 })); }
   exportResume() { const payload = this.resumeSnapshot(); const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "resume-tree-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 0); }
   renderVals() {
     const projectId = PROJECTS[this.state.selected] ? this.state.selected : Object.keys(PROJECTS)[0];
@@ -811,6 +910,16 @@ class Component extends DCLogic {
     })(this.tree(), "");
     return {
       availableProjectSkills,
+      editMode: this.state.editMode,
+      editModeLabel: this.state.editMode ? "✓ 完成 Done" : "✎ 編輯 Edit",
+      toggleEditMode: () => this.setState(s => {
+        const next = !s.editMode;
+        try { localStorage.setItem("resumeTreeEditModeV1", next ? "1" : "0"); } catch (e) {}
+        return next
+          ? { editMode: true }
+          : { editMode: false, outlineOpen: false, panelOpen: false, projectPanelOpen: false, routeEdit: false, mode: null, linkFrom: null, menu: null };
+      }),
+      hintText: this.state.editMode ? "編輯模式 · 拖曳節點調整位置 · 完成請按「✓ 完成」" : "點擊專案檢視其技能軌跡 · 拖曳空白處平移 · 滾輪縮放",
       routeEditLabel: this.state.routeEdit ? "Finish editing lines" : "Edit line junctions",
       toggleRouteEdit: () => this.setState(s => ({ routeEdit: !s.routeEdit, projectPanelOpen: false })),
       addProject: () => { const id = "p_" + crypto.randomUUID(); PROJECTS[id] = { name: "New project", year: String(new Date().getFullYear()), desc: "", result: "", activeSkills: [] }; this.persistProjects(); this.setState(s => ({ selected: id, projectTick: s.projectTick + 1 })); },
@@ -820,7 +929,7 @@ class Component extends DCLogic {
       viz: this.buildViz(),
       exportResume: () => this.exportResume(),
       loadResume: () => this.loadResume(), saveResumeDefault: () => this.saveResumeDefault(), restoreResumeDefault: () => this.restoreResumeDefault(), storageMessage: this.state.storageMessage || "Defaults are saved in this browser; HTML is unchanged.",
-      projectPanelOpen: this.state.projectPanelOpen,
+      projectPanelOpen: this.state.editMode && this.state.projectPanelOpen,
       toggleProjectPanel: () => this.setState(s => ({ projectPanelOpen: !s.projectPanelOpen })),
       projectOptions: Object.keys(PROJECTS).map(id => ({ id, label: PROJECTS[id].year + " - " + PROJECTS[id].name })),
       selectedProjectId: PROJECTS[this.state.selected] ? this.state.selected : Object.keys(PROJECTS)[0],
@@ -833,11 +942,11 @@ class Component extends DCLogic {
       onProjectResult: e => this.updateProject(PROJECTS[this.state.selected] ? this.state.selected : Object.keys(PROJECTS)[0], "result", e.target.value),
       onProjectSkills: e => this.updateProject(PROJECTS[this.state.selected] ? this.state.selected : Object.keys(PROJECTS)[0], "activeSkills", e.target.value),
       resetProject: () => this.resetProject(PROJECTS[this.state.selected] ? this.state.selected : Object.keys(PROJECTS)[0]),
-      outlineOpen: this.state.outlineOpen,
+      outlineOpen: this.state.editMode && this.state.outlineOpen,
       toggleOutline: () => this.setState(s => ({ outlineOpen: !s.outlineOpen })),
       outlineText: this.outlineText(),
       onOutline: e => this.setOutline(e.target.value),
-      resetOutline: () => { try { localStorage.removeItem("resumeTreeOutlineV2"); } catch (e) {} this.setState({ outline: null }); },
+      resetOutline: () => { if (!window.confirm('還原技能樹文字為原始內容？你在面板中的編輯會遺失。\nReset the skill-tree outline to its original content? Your panel edits will be lost.')) return; try { localStorage.removeItem("resumeTreeOutlineV6"); } catch (e) {} this.setState({ outline: null }); },
       rows: this.outlineLines().map(l => ({
         i: l.i, name: l.name, depth: l.depth,
         pad: (8 + l.depth * 15) + "px",
@@ -857,7 +966,7 @@ class Component extends DCLogic {
         fg: this.state.maxDepth === d ? "#0b1220" : "#94a3b8"
       })),
       nodeCount: this.outlineLines().length,
-      panelOpen: this.state.panelOpen,
+      panelOpen: this.state.editMode && this.state.panelOpen,
       togglePanel: () => this.setState(s => ({ panelOpen: !s.panelOpen, mode: null, linkFrom: null })),
       mode: this.state.mode,
       modeHint: this.state.mode === "add" ? "點畫面任一處放置節點" : this.state.mode === "link" ? (this.state.linkFrom ? "再點第二個節點完成連線（" + this.labelOf(this.state.linkFrom) + "）" : "點靠近第一個節點") : "選擇模式後在畫面上操作",
@@ -873,7 +982,7 @@ class Component extends DCLogic {
       uLinks: (this.state.custom.links || []).map((l, i) => ({ i, text: this.labelOf(l.a) + " → " + this.labelOf(l.b), del: () => this.delLink(i) })),
       clearAll: () => this.clearCustom(),
       hasSel: !!this.state.selected,
-      hasDrag: Object.keys(this.state.drag || {}).length > 0,
+      hasDragEdit: this.state.editMode && Object.keys(this.state.drag || {}).length > 0,
       clearSel: () => this.setState({ selected: null }),
       resetPos: () => this.resetPositions(),
       doPrint: () => window.print(),
@@ -902,7 +1011,7 @@ class Component extends DCLogic {
     document.documentElement.classList.add("app-ready");
     const d=document.createElement("div");
     d.id="__standalone_error";
-    d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:10px 14px;border:1px solid #b91c1c;border-radius:8px;background:#fff1f2;color:#881337;font:12px/1.4 ui-monospace,monospace";
+    d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:10px 14px;border:1px solid #b91c1c;border-radius:8px;background:#fff1f2;color:#881337;font:12px/1.4 Tahoma,monospace";
     d.textContent="Startup error: "+(err&&err.message?err.message:String(err));
     document.body.appendChild(d);
   };
@@ -924,17 +1033,19 @@ class Component extends DCLogic {
       if(revealed) return;
       const tree=document.querySelector("#treeSvg");
       const fit=document.querySelector("#a4fit");
-      if(!tree||!fit){requestAnimationFrame(reveal);return;}
+      if(!tree||!fit)return;
       const sig=fit.getAttribute("style")||"";
       if(sig===last) stable++; else {last=sig;stable=0;}
       if(stable>=2){
         revealed=true;
         document.documentElement.classList.add("app-ready");
-        return;
       }
-      requestAnimationFrame(reveal);
     };
-    requestAnimationFrame(reveal);
+    const loop=function(){ requestAnimationFrame(function frame(){ if(revealed) return; reveal(); if(!revealed) requestAnimationFrame(frame); }); };
+    const force=function(){ if(!revealed && document.querySelector("#treeSvg") && document.querySelector("#a4fit")){ revealed=true; document.documentElement.classList.add("app-ready"); } };
+    requestAnimationFrame(loop);
+    setInterval(reveal, 200);
+    setTimeout(force, 2000);
 
     const runtime=document.createElement("script");
     runtime.src=assets["049d1d49-492a-40fa-a965-fa6757131cfb"].url;
