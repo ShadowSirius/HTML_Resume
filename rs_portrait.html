@@ -52,10 +52,10 @@ window.__standaloneAssetPromise=(async function(){
   #projectpanel>button{padding:7px;border:1px solid #d4ddd7;border-radius:6px;cursor:pointer}
   #toolbar>span{flex:1;min-width:180px;font:12px/1.3 Tahoma,sans-serif !important;color:#617169 !important}
   #a4c{-webkit-text-size-adjust:100%;text-size-adjust:100%;contain:layout paint}
-  #a4c header{font-family:Tahoma,sans-serif !important;height:66px !important;min-height:66px !important;max-height:66px !important;padding:12px 24px !important;overflow:hidden;line-height:1}
+  #a4c header{font-family:Tahoma,sans-serif !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:7px 24px !important;overflow:visible;line-height:1.2}
   #a4c header *{font-family:Tahoma,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #a4c header>div:first-child>div:first-child{font:700 22px/24px Tahoma,sans-serif !important;white-space:nowrap}
-  #a4c header>div:first-child>div:last-child{font:500 13px/16px Tahoma,sans-serif !important;white-space:nowrap;margin-top:2px !important}
+  #a4c header>div:first-child{min-width:0;flex:1} #a4c header>div:first-child>div:nth-child(2){font:500 13px/16px Tahoma,sans-serif !important;margin-top:2px !important} #a4c header>div:first-child>div:last-child{font:400 10.5px/13px Tahoma,sans-serif !important;margin-top:3px !important}
   #a4c header>div:last-child{font:400 10.5px/13px Tahoma,sans-serif !important;white-space:nowrap}
   #a4c header a{white-space:nowrap}
   #focusstrip{background:white !important;border-color:#d4ddd7 !important;color:#34463d !important}
@@ -269,7 +269,7 @@ const SKILL_DATA = {
         { name: "Sensorless (Back-EMF)", id: "s_sensorless", children: [
           { name: "Sliding Mode Observer", id: "s_slidingmode" }, { name: "Extended EMF", id: "s_extending_emf" }
         ]},
-        { name: "Hall Sensor", id: "s_hallsensor" }, { name: "MR sensor", id: "s_mr_sensor" }, { name: "Encoder (Optical, Magnetic)", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
+        { name: "Hall Sensor", id: "s_hallsensor" }, { name: "MR sensor", id: "s_mr_sensor" }, { name: "Encoder", id: "s_encoder" }, { name: "Resolver", id: "s_resolver" }
       ]},
       { name: "Modulation", id: "s_modulation", children: [
         { name: "SPWM", id: "s_spwm" }, { name: "SVPWM", id: "s_svpwm" }, { name: "DPWM1", id: "s_dpwm1" },
@@ -619,7 +619,7 @@ class Component extends DCLogic {
 
   buildViz() {
     // ponytail: H trimmed to tree bottom (~1074 + margin) so print/screen stop showing dead space below the tree.
-  const h = React.createElement, W = 900, H = 1200, cx = 450, groundY = 649;
+  const h = React.createElement, W = 900, H = 1110, cx = 450, groundY = 559;
     const printing = !!this.state.printing, sel = printing ? null : this.state.selected;
     const font = 'Tahoma, sans-serif', fs = 13.6, lineH = 14.6;
     const glyphUnit = ch => { if (/\s/.test(ch)) return .30; if (/[ilI1.,'`:;|!]/.test(ch)) return .30; if (/[MW@#%&]/.test(ch)) return .90; if (/[A-Z0-9]/.test(ch)) return .64; return ch.charCodeAt(0) > 255 ? 1.0 : .54; };
@@ -660,7 +660,7 @@ class Component extends DCLogic {
         const lines = wrap(data.name + (group ? ':' : ''), right - startX - 9, group);
         const width = Math.max(...lines.map(s => widthOf(s, group))) + 15;
         if (x > startX && ((x + width > right || lines.length > 1) || (group && depth >= 2))) { x = startX; y += lineH; }
-        const n = add(data, x, y, p, parent.cat, group ? 'group' : 'terminal', lines);
+        const sensorRow = ['s_mr_sensor','s_encoder','s_resolver']; if (data.id === sensorRow[0] && p.id === 's_positionsensor' && x > startX) { x = startX; y += lineH; } const n = add(data, x, y, p, parent.cat, group ? 'group' : 'terminal', lines);
         n.rib = rib;
         x += width;
         if (lines.length > 1) { x = startX; y += lines.length * lineH; }
@@ -708,8 +708,8 @@ class Component extends DCLogic {
     if (evtIdx >= 0 && leftIds.length >= 2) { leftIds.splice(evtIdx, 1); leftIds.splice(leftIds.length - 1, 0, evtId); }
     if ((this.props.sortDirection || 'oldest-bottom') === 'newest-bottom') { leftIds.reverse(); rightIds.reverse(); }
     // Both columns distribute evenly from y=8 to the content ceiling; cards keep their chipH, gaps are equal within each column. (y 24 -> 8: 16px reclaimed from the removed section-label row.)
-    const cardW = 352, cardH = 140, cardScale = 0.63, BOTTOM = 632;  // card<->tree gap 17 (card bottom -> ground line); tree untouched (see 20261208am/ap)
-    const cardHOf = id => { const p = PROJECTS[id]; const count = wrapText(p.desc, 284, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return Math.max(p.chipH || 84, 46 + (p.name.split('\n').length - 1)*19 + Math.max(0,count-1)*19 + 10); };
+    const cardW = 352, cardH = 140, cardScale = 0.63, BOTTOM = 542;  // card<->tree gap 17 (card bottom -> ground line); tree untouched (see 20261208am/ap)
+    const cardHOf = id => { const p = PROJECTS[id]; const count = wrapText(p.desc, 284, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return 40 + (p.name.split('\n').length - 1)*16 + Math.max(0,count-1)*15 + (p.flag ? 10 : 0); };
     const placeSide = (ids, left) => {
       const total = ids.reduce((s, id) => s + cardHOf(id), 0);
       const gap = ids.length > 1 ? Math.max(0, (BOTTOM - 8 - total) / (ids.length - 1)) : 0;
@@ -734,15 +734,15 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-78,width:W,height:78,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:0,y:-65,width:W,height:65,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'INDUSTRY EXPERIENCE', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
     ];
     careerGroups.forEach((g,i)=>{
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:g.x,y:-59,fontFamily:font,fontSize:11.5,fontWeight:700,letterSpacing:1.2,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:g.x,y:-38+j*17,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,13,j===0)>304?{textLength:304,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
+        h('text',{x:g.x,y:-49,fontFamily:font,fontSize:11.5,fontWeight:700,letterSpacing:1.2,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:g.x,y:-32+j*15,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,13,j===0)>304?{textLength:304,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
         h('line',{x1:g.x,x2:g.x+304,y1:-8,y2:-8,stroke:'#aabdb3',strokeWidth:1})
       ));
     });
@@ -797,14 +797,14 @@ class Component extends DCLogic {
       const textX = x + 22, textRight = x + w - 18;
       const cardOpacity = dim ? 0.35 : 1;
       const nameLines = pj.name.split('\n');
-      const nameLineH = 19;
+      const nameLineH = 16;
       const nameSize = 15;
-      const descSize = pj.chipH ? 13.5 : fitSize(pj.desc, 284, 14.5, false, 13);
+      const descSize = 13.5;
       const bodyRaw = pj.result ? pj.desc + '\n' + pj.result : pj.desc;
       const bodyLines = wrapText(pj.desc, 284, descSize); const resultLines = pj.result ? wrapText(pj.result, 270, descSize) : []; const descLines = [...bodyLines, ...resultLines];
-      const descLineH = pj.chipH ? 19 : 0;
-      const nameY = pj.chipH ? y + 26 : y + 31;
-      const descY = pj.chipH ? y + 46 + (nameLines.length - 1) * nameLineH : y + 53;
+      const descLineH = 15;
+      const nameY = y + 17 + (pj.flag ? 10 : 0);
+      const descY = y + 32 + (nameLines.length - 1) * nameLineH + (pj.flag ? 10 : 0);
       const resultLabel = nameLines.join(' ') + ': ' + bodyRaw.replace(/\n/g, ', ');
       const card = h('g', { className: 'project-card', 'data-project-id': b.id, role: 'button', tabIndex: 0, 'aria-pressed': active, 'aria-label': resultLabel,
         onPointerDown: e => this.dragStart(e, 'c:' + b.id), onClick: toggle, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } },
@@ -876,7 +876,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -78 ${W} ${H + 78}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -65 ${W} ${H + 65}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
