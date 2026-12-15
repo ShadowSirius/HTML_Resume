@@ -710,11 +710,11 @@ class Component extends DCLogic {
     if ((this.props.sortDirection || 'oldest-bottom') === 'newest-bottom') { leftIds.reverse(); rightIds.reverse(); }
     // Both columns distribute evenly from y=8 to the content ceiling; cards keep their chipH, gaps are equal within each column. (y 24 -> 8: 16px reclaimed from the removed section-label row.)
     const cardW = 352, cardH = 140, cardScale = 0.63, BOTTOM = 562;  // card<->tree gap 17 (card bottom -> ground line); tree untouched (see 20261208am/ap)
-    const cardHOf = id => { const p = PROJECTS[id]; const count = wrapText(p.desc, 284, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return 40 + (p.name.split('\n').length - 1)*16 + Math.max(0,count-1)*15 + (p.flag ? 10 : 0); };
+    const cardHOf = id => { const p = PROJECTS[id]; const count = wrapText(p.desc, 284, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return 49 + (p.name.split('\n').length - 1)*18 + Math.max(0,count-1)*18 + (p.flag ? 10 : 0); };
     const placeSide = (ids, left) => {
       const total = ids.reduce((s, id) => s + cardHOf(id), 0);
-      const gap = ids.length > 1 ? Math.max(0, (BOTTOM - 8 - total) / (ids.length - 1)) : 0;
-      let yCursor = 8;
+      const gap = ids.length > 1 ? Math.max(0, (BOTTOM - 20 - total) / (ids.length - 1)) : 0;
+      let yCursor = 20;
       return ids.map((id, k) => {
         const row = k;
         const dc = drag['c:' + id] || { dx: 0, dy: 0 }, x = (left ? 22 : 526) + dc.dx;
@@ -735,16 +735,16 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-76,width:W,height:76,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:0,y:-88,width:W,height:88,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
     ];
     careerGroups.forEach((g,i)=>{
-      const left=g.x, right=g.x+304, anchor=i===0?'start':'end', tx=i===0?left:right;
+      const left=g.x, right=g.x+328, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:tx,y:-57,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-37+j*19,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>304?{textLength:304,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
+        h('text',{x:tx,y:-66,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-43+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
         h('line',{x1:left,x2:right,y1:-7,y2:-7,stroke:'#aabdb3',strokeWidth:1})
       ));
     });
@@ -799,14 +799,14 @@ class Component extends DCLogic {
       const textX = x + 22, textRight = x + w - 18;
       const cardOpacity = dim ? 0.35 : 1;
       const nameLines = pj.name.split('\n');
-      const nameLineH = 16;
+      const nameLineH = 18;
       const nameSize = 15;
       const descSize = 13.5;
       const bodyRaw = pj.result ? pj.desc + '\n' + pj.result : pj.desc;
       const bodyLines = wrapText(pj.desc, 284, descSize); const resultLines = pj.result ? wrapText(pj.result, 270, descSize) : []; const descLines = [...bodyLines, ...resultLines];
-      const descLineH = 15;
-      const nameY = y + 17 + (pj.flag ? 10 : 0);
-      const descY = y + 32 + (nameLines.length - 1) * nameLineH + (pj.flag ? 10 : 0);
+      const descLineH = 18;
+      const nameY = y + 20 + (pj.flag ? 10 : 0);
+      const descY = y + 38 + (nameLines.length - 1) * nameLineH + (pj.flag ? 10 : 0);
       const resultLabel = nameLines.join(' ') + ': ' + bodyRaw.replace(/\n/g, ', ');
       const card = h('g', { className: 'project-card', 'data-project-id': b.id, role: 'button', tabIndex: 0, 'aria-pressed': active, 'aria-label': resultLabel,
         onPointerDown: e => this.dragStart(e, 'c:' + b.id), onClick: toggle, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } },
@@ -878,7 +878,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -76 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 76}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -88 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 88}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
