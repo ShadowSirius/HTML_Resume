@@ -56,9 +56,9 @@ window.__standaloneAssetPromise=(async function(){
   #a4c header *{font-family:Tahoma,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #a4c header .profile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px} #a4c header .profile-top>div:first-child{position:relative;top:-3px}
   #a4c header .profile-top>div:last-child{font:400 10px/12px Tahoma,sans-serif !important;white-space:nowrap;align-self:flex-start;margin-top:0;align-items:flex-start!important}
-  #a4c header .profile-role{font:500 13px/16px Tahoma,sans-serif !important;margin-top:3px;white-space:nowrap}
-  #a4c header .profile-years{font:400 10.5px/16px Tahoma,sans-serif !important}
-  #a4c header .profile-summary{font:400 11px/15px Tahoma,sans-serif !important;margin-top:2px;white-space:nowrap}
+  #a4c header .profile-role{font:500 13px/19px Tahoma,sans-serif !important;margin-top:4px;white-space:nowrap}
+  #a4c header .profile-years{font:400 11px/19px Tahoma,sans-serif !important}
+  #a4c header .profile-summary{font:400 13px/19px Tahoma,sans-serif !important;margin-top:3px;margin-bottom:4px;white-space:nowrap}
   #a4c header a{white-space:nowrap}
   #focusstrip{background:white !important;border-color:#d4ddd7 !important;color:#34463d !important}
   #focusstrip span{color:#8a9a90 !important}
@@ -735,7 +735,7 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-112,width:W,height:112,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:0,y:-100,width:W,height:100,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India','1 MP · 2 EVT · 1 Patent Application Filed']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016','Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC']}
@@ -743,8 +743,8 @@ class Component extends DCLogic {
     careerGroups.forEach((g,i)=>{
       const left=g.x, right=g.x+328, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:tx,y:-94,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-72+j*21,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
+        h('text',{x:tx,y:-82,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-60+j*20,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
       ));
     });
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
@@ -877,7 +877,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -112 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 112}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -100 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 100}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
