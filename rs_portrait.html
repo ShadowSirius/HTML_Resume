@@ -227,7 +227,9 @@ window.__standaloneAssetPromise=(async function(){
     <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 24px">
       <div>
         <div style="font:700 22px Tahoma;color:#fff;letter-spacing:-.5px">Jay Huang</div>
-        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Motor Control &amp; Power Electronics Engineer · 10+ Years Engineering · 5+ Years Product Development</div>
+        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Power Electronics &amp; Embedded Control Engineer</div>
+        <div style="font:400 11px/1.35 Tahoma,sans-serif;color:#e2e8f0;margin-top:4px">End-to-end product development, system integration and independent on-site troubleshooting.</div>
+        <div style="font:400 10.5px Tahoma,sans-serif;color:#a7bacb;margin-top:4px">10+ Years Engineering · 5+ Years Product Development</div>
       </div>
       <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
         <div style="display:flex;flex-direction:column;gap:3px">
@@ -240,8 +242,8 @@ window.__standaloneAssetPromise=(async function(){
         </div>
       </div>
     </header>
-    <div id="focusstrip" style="flex:none;background:#0f172a;border-bottom:1px solid #334155;padding:5px 24px;font:600 12px Tahoma,sans-serif;letter-spacing:1px;color:#7dd3fc;white-space:nowrap;overflow:hidden">EV Application<span style="color:#334155"> · </span>FW/SW/HW<span style="color:#334155"> · </span>Motor &amp; Inverter Control<span style="color:#334155"> · </span>Control Algorithms<span style="color:#334155"> · </span>Digital Twin</div>
-    <div style="flex:1;position:relative;background:#0f172a;min-height:0">
+    
+    <div style="flex:1;position:relative;background:#f4f7f5;min-height:0">
       {{ viz }}
     </div>
   </div>
@@ -369,7 +371,7 @@ const PROJECTS = {
   s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020–2021", tags: [], desc: "Engine–Generator Coordinated Control\nCAN-based Subsystem Integration", result: "NL to Rated Load in 100 ms", chipH: 98, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
   s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwingback, cranking & CC/CV\nHill-hold & Dry CVT Slip Control", result: "Road-tested / ARAI-certified\n1 MP · 1 EVT · Patent Filed", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
   s_refrigerator: { name: "Refrigeration Drive", type: "Product", app: "Appliance", year: "2023", tags: [], desc: "Sensorless compressor drive\nCapacitor-less control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
-  s_validation_tools: { name: "Engineering DAQ Platform", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN/UART/BLE/Wi-Fi/Ethernet/GPIB\nReal-time Signal Updates (1 ms)\nRAM Scope & Log Analysis/Replay\nAutomated Testing, Tuning & Measurement\nInstrument & Dynamometer Integration", result: "", chipH: 155, activeSkills: ["s_cpp", "s_python"] },
+  s_validation_tools: { name: "Engineering DAQ Platform", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN/UART/BLE/Wi-Fi/Ethernet/GPIB\nReal-time Signal Updates (1 ms)\nRAM Scope & Log Analysis/Replay\nAuto Testing, Tuning & Measurement\nInstrument & Dynamometer Integration", result: "", chipH: 155, activeSkills: ["s_cpp", "s_python"] },
   // 2016~2018 e-scooter 0->1 build; type: "Research" routes it to the right column - left column is full (480/532). `type` is not rendered on the card.
   s_escooter_early: { name: "Electric Scooter Drive", type: "Research", app: "EV", year: "2016–2018", tags: [], desc: "NTUT Master's Thesis\nMOSFET/GaN/SiC Circuit Design/Layout\nAssembly Firmware from Scratch\nArchitecture & Memory Planning\nSVPWM / DPWM1 / OVM / Six-step", result: "6,000–10,600 rpm Constant Power", chipH: 155, activeSkills: ["s_assembly", "s_svpwm", "s_ovm", "s_sixstep_onepulse", "s_powerstage", "s_peripheral", "s_mosfet", "s_gan", "s_sic"] }
 };
@@ -731,6 +733,19 @@ class Component extends DCLogic {
     };
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
+    // Career context shares the existing SVG coordinates, without moving project or skill nodes.
+    els.push(h('rect', {key:'career-bg', x:0,y:-78,width:W,height:78,fill:'#f4f7f5'}));
+    const careerGroups = [
+      {x:34, title:'INDUSTRY EXPERIENCE', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
+      {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
+    ];
+    careerGroups.forEach((g,i)=>{
+      els.push(h('g',{key:'career-'+i,className:'career-heading'},
+        h('text',{x:g.x,y:-59,fontFamily:font,fontSize:11.5,fontWeight:700,letterSpacing:1.2,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:g.x,y:-38+j*17,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,13,j===0)>304?{textLength:304,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
+        h('line',{x1:g.x,x2:g.x+304,y1:-8,y2:-8,stroke:'#aabdb3',strokeWidth:1})
+      ));
+    });
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
     dividers.forEach((d, k) => { const dl = 20 + d.col * 294; els.push(h('line', { key: 'coldiv' + k, x1: dl + 6, x2: dl + 276, y1: d.top - 7, y2: d.top - 7, stroke: ink, strokeWidth: 1, strokeDasharray: '5 5', opacity: 0.4 })); });
     const gStyle = this.props.rootStyle || 'straight', lStyle = this.state.linkStyle || {};
@@ -861,7 +876,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 0 ${W} ${H}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -78 ${W} ${H + 78}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
