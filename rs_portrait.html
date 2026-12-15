@@ -735,7 +735,7 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-88,width:W,height:88,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:0,y:-117,width:W,height:117,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT · 5+ YEARS', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
@@ -743,10 +743,31 @@ class Component extends DCLogic {
     careerGroups.forEach((g,i)=>{
       const left=g.x, right=g.x+328, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:tx,y:-66,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-43+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
+        h('text',{x:tx,y:-95,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-72+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
       ));
     });
+    // Collaboration marks reuse the professional resume's embedded fallback and image sources.
+    els.push(h('text',{key:'collaboration-label',x:538,y:-20,fontFamily:font,fontSize:12,fill:'#617169'},'Collaboration:'));
+    els.push(h('foreignObject',{key:'collaboration-logos',x:624,y:-35,width:242,height:27},
+      h('div',{xmlns:'http://www.w3.org/1999/xhtml',style:{display:'flex',alignItems:'center',justifyContent:'flex-end',width:'100%',height:'100%',gap:'3px'}},
+        h('img',{alt:'MOST, ITRI, LSC, Gogoro, SYM, CMC',src:"data:image/jpeg;base64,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",style:{width:'100%',height:'auto',maxHeight:'24px',objectFit:'contain',filter:'saturate(.48)',mixBlendMode:'multiply'},ref:el=>{
+          if(!el||el.dataset.loading)return;
+          el.dataset.loading='1';
+          const sources=[{"name":"MOST","local":"assets/partners/most.png","url":"https://upload.wikimedia.org/wikipedia/commons/5/51/ROC_Ministry_of_Science_and_Technology_Logo_2017.svg"},{"name":"ITRI","local":"assets/partners/itri.png","url":"https://upload.wikimedia.org/wikipedia/commons/0/05/ITRI_eng_logo.png"},{"name":"LSC","local":"assets/partners/lsc.png","url":"https://www.lsc.eco/images/logo-01.svg"},{"name":"Gogoro","local":"assets/partners/gogoro.png","url":"https://upload.wikimedia.org/wikipedia/commons/4/45/Gogoro.svg"},{"name":"SYM","local":"assets/partners/sym.png","url":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Logo_SYM.png"},{"name":"CMC","local":"assets/partners/cmc.png","url":"https://carbrandnames.com/images/logos/cmc.png"}];
+          Promise.all(sources.map(source=>new Promise(resolve=>{
+            const im=new Image(); let remote=false;
+            im.onload=()=>resolve({source,im});
+            im.onerror=()=>{if(!remote){remote=true;im.src=source.url;}else resolve(null);};
+            im.referrerPolicy='no-referrer';im.src=source.local;
+          }))).then(items=>{
+            if(!el.isConnected||!items.every(Boolean))return;
+            // Compose on a canvas when allowed; otherwise retain the embedded offline fallback.
+            try{const c=document.createElement('canvas');c.width=1452;c.height=144;const ctx=c.getContext('2d');const slot=242;items.forEach(({im},i)=>{const maxW=slot-24,maxH=120,k=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight);const w=im.naturalWidth*k,hh=im.naturalHeight*k;ctx.drawImage(im,i*slot+(slot-w)/2,(144-hh)/2,w,hh)});el.src=c.toDataURL('image/png');}catch(e){}
+          });
+        }})
+      )
+    ));
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
     dividers.forEach((d, k) => { const dl = 20 + d.col * 294; els.push(h('line', { key: 'coldiv' + k, x1: dl + 6, x2: dl + 276, y1: d.top - 7, y2: d.top - 7, stroke: ink, strokeWidth: 1, strokeDasharray: '5 5', opacity: 0.4 })); });
     const gStyle = this.props.rootStyle || 'straight', lStyle = this.state.linkStyle || {};
@@ -877,7 +898,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -88 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 88}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -117 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 117}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
