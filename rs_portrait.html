@@ -52,8 +52,9 @@ window.__standaloneAssetPromise=(async function(){
   #projectpanel>button{padding:7px;border:1px solid #d4ddd7;border-radius:6px;cursor:pointer}
   #toolbar>span{flex:1;min-width:180px;font:12px/1.3 Tahoma,sans-serif !important;color:#617169 !important}
   #a4c{-webkit-text-size-adjust:100%;text-size-adjust:100%;contain:layout paint}
-  #a4c header{font-family:Tahoma,sans-serif !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:7px 24px !important;overflow:visible;line-height:1.2}
+  #a4c header{font-family:Tahoma,sans-serif !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:7px 3.7777778% !important;overflow:visible;line-height:1.2}
   #a4c header *{font-family:Tahoma,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+   #resumeContent>header{height:98px!important;min-height:98px!important;max-height:98px!important;box-sizing:border-box}
   #a4c header .profile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px} #a4c header .profile-top>div:first-child{position:relative;top:-3px}
   #a4c header .profile-top>div:last-child{font:400 10px/12px Tahoma,sans-serif !important;white-space:nowrap;align-self:flex-start;margin-top:0;align-items:flex-start!important}
   #a4c header .profile-role{font:500 13px/19px Tahoma,sans-serif !important;margin-top:4px;white-space:nowrap}
@@ -226,6 +227,7 @@ window.__standaloneAssetPromise=(async function(){
   <div id="a4fit" style="{{ fitStyle }}">
   <div id="a4page" style="{{ pageStyle }}">
   <div id="a4c" style="{{ containerStyle }}">
+    <div id="resumeContent" style="{{ resumeContentStyle }}">
     <header style="flex:none;background:#1e293b;border-bottom:0;padding:7px 24px;display:block">
       <div class="profile-top">
         <div style="font:700 29px/32px Tahoma;color:#fff;letter-spacing:-.65px">Jay Huang</div>
@@ -244,8 +246,9 @@ window.__standaloneAssetPromise=(async function(){
       <div class="profile-summary">End-to-end Product Development, Cross-disciplinary Integration and System-level Problem-solving.</div>
     </header>
     
-    <div style="flex:1;position:relative;background:#f4f7f5;min-height:0">
+    <div style="{{ diagramStyle }}">
       {{ viz }}
+    </div>
     </div>
   </div>
   </div>
@@ -735,7 +738,7 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-100,width:W,height:100,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:34,y:-100,width:W-68,height:100,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India','1 MP · 2 EVT · 1 Patent Application Filed']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016','Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC']}
@@ -747,7 +750,7 @@ class Component extends DCLogic {
         ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-60+j*20,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
       ));
     });
-    els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
+    els.push(h('line', { className: 'ground-line', key: 'ground', x1: 34, x2: 866, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
     dividers.forEach((d, k) => { const dl = 20 + d.col * 294; els.push(h('line', { key: 'coldiv' + k, x1: dl + 6, x2: dl + 276, y1: d.top - 7, y2: d.top - 7, stroke: ink, strokeWidth: 1, strokeDasharray: '5 5', opacity: 0.4 })); });
     const gStyle = this.props.rootStyle || 'straight', lStyle = this.state.linkStyle || {};
     bLinks.forEach((n, i) => {
@@ -877,7 +880,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -100 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 100}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -100 ${W} ${Math.max(groundY+40, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+5), ...(this.state.custom?.nodes||[]).map(n=>n.y+24)) + 100}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
@@ -947,7 +950,14 @@ class Component extends DCLogic {
       if (node.id && known.has(node.id) && !active.includes(node.id)) availableProjectSkills.push({ id: node.id, label });
       (node.children || []).forEach(child => walk(child, label));
     })(this.tree(), "");
+    const viz = this.buildViz();
+    const [,,vizW,vizH] = viz.props.viewBox.split(/\s+/).map(Number);
+    const headerH = 98;
+    const layoutW = Math.min(CONTENT_W, (CONTENT_H-headerH)*vizW/vizH);
+    const diagramH = layoutW*vizH/vizW;
     return {
+      resumeContentStyle: `flex:none;width:${layoutW}px;display:flex;flex-direction:column;align-items:stretch`,
+      diagramStyle: `flex:none;position:relative;width:100%;height:${diagramH}px;background:white`,
       availableProjectSkills,
       editMode: this.state.editMode,
       editModeLabel: this.state.editMode ? "✓ 完成 Done" : "✎ 編輯 Edit",
@@ -964,7 +974,7 @@ class Component extends DCLogic {
       deleteProject: () => { if (!PROJECTS[projectId]) return; this._deletedProject = { id: projectId, data: PROJECTS[projectId] }; delete PROJECTS[projectId]; this.persistProjects(); this.setState(s => ({ selected: Object.keys(PROJECTS)[0] || null, projectTick: s.projectTick + 1 })); },
       undoDeleteProject: () => { const p = this._deletedProject; if (!p) return; PROJECTS[p.id] = p.data; this._deletedProject = null; this.persistProjects(); this.setState(s => ({ selected: p.id, projectTick: s.projectTick + 1 })); },
       addProjectSkill: e => { const id = e.target.value; if (id) this.updateProject(projectId, "activeSkills", [...active, id].join(",")); e.target.value = ""; },
-      viz: this.buildViz(),
+      viz,
       exportResume: () => this.exportResume(),
       loadResume: () => this.loadResume(), saveResumeDefault: () => this.saveResumeDefault(), restoreResumeDefault: () => this.restoreResumeDefault(), storageMessage: this.state.storageMessage || "Defaults are saved in this browser; HTML is unchanged.",
       projectPanelOpen: this.state.editMode && this.state.projectPanelOpen,
@@ -1035,7 +1045,7 @@ class Component extends DCLogic {
       vpStyle: `width:100%;flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center;align-items:center;padding:8px 0;touch-action:none;cursor:${this.state.panning ? CURSOR_PANNING : CURSOR_PAN}`,
       fitStyle: (() => { const f = this.state.printing ? 1 : (this.state.fit || 1); const scale = f * this.state.zoom; return `flex:none;width:${PAGE_W * scale}px;height:${PAGE_H * scale}px;transform:translate(${this.state.panX}px,${this.state.panY}px);transform-origin:center center;transition:${this._pan ? "none" : "transform .08s"};will-change:transform`; })(),
       pageStyle: (() => { const f = this.state.printing ? 1 : (this.state.fit || 1); const scale = f * this.state.zoom; return `background:#fff;box-sizing:border-box;padding:${PAGE_MARGIN}px;width:${PAGE_W}px;height:${PAGE_H}px;box-shadow:0 0 60px rgba(0,0,0,.25);border-radius:3px;transform:scale(${scale});transform-origin:top left`; })(),
-      containerStyle: `background:#fff;display:flex;flex-direction:column;overflow:hidden;width:${CONTENT_W}px;height:${CONTENT_H}px`
+      containerStyle: `background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;width:${CONTENT_W}px;height:${CONTENT_H}px`
     };
   }
 }
