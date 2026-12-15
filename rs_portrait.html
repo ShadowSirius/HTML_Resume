@@ -226,7 +226,7 @@ window.__standaloneAssetPromise=(async function(){
   <div id="a4fit" style="{{ fitStyle }}">
   <div id="a4page" style="{{ pageStyle }}">
   <div id="a4c" style="{{ containerStyle }}">
-    <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;padding:7px 24px;display:block">
+    <header style="flex:none;background:#1e293b;border-bottom:0;padding:7px 24px;display:block">
       <div class="profile-top">
         <div style="font:700 29px/32px Tahoma;color:#fff;letter-spacing:-.65px">Jay Huang</div>
         <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
@@ -240,7 +240,7 @@ window.__standaloneAssetPromise=(async function(){
         </div>
       </div>
       </div>
-      <div class="profile-role">Power Electronics &amp; Embedded Control Engineer <span class="profile-years">· 10+ Years Engineering · 5+ Years Product Development</span></div>
+      <div class="profile-role">Power Electronics &amp; Embedded Control Engineer <span class="profile-years">· 10+ Years Engineering</span></div>
       <div class="profile-summary">End-to-end product development, system integration and independent on-site troubleshooting.</div>
     </header>
     
@@ -370,7 +370,7 @@ const PROJECTS = {
   s_generator: { name: "Portable Generator", type: "Product", app: "Generator", year: "2023–2025", tags: [], desc: "Sensorless Control & Flying Start\nGrid-Forming / Grid-Following\nDroop Control + Virtual Impedance\nCommunication-less Paralleling", result: "Near-zero No-load Circulating Current\nTHDv < 1% @ Rated R/L Loads", chipH: 155, activeSkills: ["s_c", "s_matlab", "s_cv_cc", "s_droopcontrol", "s_pmsm", "s_sensorless"] },
   s_pv_inverter: { name: "Grid-Tied PV Inverter", type: "Research", app: "Grid", year: "2013–2015", tags: [], desc: "KUAS Senior Project\nGrid-Following Control / MPPT", result: "THDv = 2%", chipH: 98, activeSkills: ["s_c", "s_pfc", "s_mppt"] },
   s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020–2021", tags: [], desc: "Engine–Generator Coordinated Control\nCAN-based Subsystem Integration", result: "NL to Rated Load in 100 ms", chipH: 98, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
-  s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwingback, cranking & CC/CV\nHill-hold & Dry CVT Slip Control", result: "Road-tested / ARAI-certified\n1 MP · 1 EVT · Patent Filed", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
+  s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwingback, cranking & CC/CV\nHill-hold & Dry CVT Slip Control\nInstrument Cluster Design", result: "Road-tested / ARAI-certified\n1 MP · 1 EVT · Patent Filed", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
   s_refrigerator: { name: "Refrigeration Drive", type: "Product", app: "Appliance", year: "2023", tags: [], desc: "Sensorless compressor drive\nCapacitor-less control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
   s_validation_tools: { name: "Engineering DAQ Platform", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN/UART/BLE/Wi-Fi/Ethernet/GPIB\nReal-time Signal Updates (1 ms)\nRAM Scope & Log Analysis/Replay\nAuto Testing, Tuning & Measurement\nInstrument & Dynamometer Integration", result: "", chipH: 155, activeSkills: ["s_cpp", "s_python"] },
   // 2016~2018 e-scooter 0->1 build; type: "Research" routes it to the right column - left column is full (480/532). `type` is not rendered on the card.
@@ -737,15 +737,14 @@ class Component extends DCLogic {
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
     els.push(h('rect', {key:'career-bg', x:0,y:-88,width:W,height:88,fill:'#f4f7f5'}));
     const careerGroups = [
-      {x:34, title:'PRODUCT DEVELOPMENT', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
+      {x:34, title:'PRODUCT DEVELOPMENT · 5+ YEARS', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India']},
       {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
     ];
     careerGroups.forEach((g,i)=>{
       const left=g.x, right=g.x+328, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
         h('text',{x:tx,y:-66,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-43+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line)),
-        h('line',{x1:left,x2:right,y1:-7,y2:-7,stroke:'#aabdb3',strokeWidth:1})
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-43+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
       ));
     });
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
