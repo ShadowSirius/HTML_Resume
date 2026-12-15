@@ -54,9 +54,11 @@ window.__standaloneAssetPromise=(async function(){
   #a4c{-webkit-text-size-adjust:100%;text-size-adjust:100%;contain:layout paint}
   #a4c header{font-family:Tahoma,sans-serif !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:7px 24px !important;overflow:visible;line-height:1.2}
   #a4c header *{font-family:Tahoma,sans-serif !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  #a4c header>div:first-child>div:first-child{font:700 22px/24px Tahoma,sans-serif !important;white-space:nowrap}
-  #a4c header>div:first-child{min-width:0;flex:1} #a4c header>div:first-child>div:nth-child(2){font:500 13px/16px Tahoma,sans-serif !important;margin-top:2px !important} #a4c header>div:first-child>div:last-child{font:400 10.5px/13px Tahoma,sans-serif !important;margin-top:3px !important}
-  #a4c header>div:last-child{font:400 10.5px/13px Tahoma,sans-serif !important;white-space:nowrap}
+  #a4c header .profile-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  #a4c header .profile-top>div:last-child{font:400 10px/12px Tahoma,sans-serif !important;white-space:nowrap}
+  #a4c header .profile-role{font:500 13px/16px Tahoma,sans-serif !important;margin-top:3px;white-space:nowrap}
+  #a4c header .profile-years{font:400 10.5px/16px Tahoma,sans-serif !important}
+  #a4c header .profile-summary{font:400 11px/15px Tahoma,sans-serif !important;margin-top:2px;white-space:nowrap}
   #a4c header a{white-space:nowrap}
   #focusstrip{background:white !important;border-color:#d4ddd7 !important;color:#34463d !important}
   #focusstrip span{color:#8a9a90 !important}
@@ -224,14 +226,10 @@ window.__standaloneAssetPromise=(async function(){
   <div id="a4fit" style="{{ fitStyle }}">
   <div id="a4page" style="{{ pageStyle }}">
   <div id="a4c" style="{{ containerStyle }}">
-    <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 24px">
-      <div>
-        <div style="font:700 22px Tahoma;color:#fff;letter-spacing:-.5px">Jay Huang</div>
-        <div style="font:500 13px Tahoma,sans-serif;color:#38bdf8;margin-top:2px">Power Electronics &amp; Embedded Control Engineer</div>
-        <div style="font:400 11px/1.35 Tahoma,sans-serif;color:#e2e8f0;margin-top:4px">End-to-end product development, system integration and independent on-site troubleshooting.</div>
-        <div style="font:400 10.5px Tahoma,sans-serif;color:#a7bacb;margin-top:4px">10+ Years Engineering · 5+ Years Product Development</div>
-      </div>
-      <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
+    <header style="flex:none;background:#1e293b;border-bottom:1px solid #334155;padding:7px 24px;display:block">
+      <div class="profile-top">
+        <div style="font:700 22px/24px Tahoma;color:#fff;letter-spacing:-.5px">Jay Huang</div>
+        <div style="display:flex;gap:18px;align-items:center;font:400 10.5px Tahoma;color:#94a3b8">
         <div style="display:flex;flex-direction:column;gap:3px">
           <div> <a href="/cdn-cgi/l/email-protection#355f544c1b5d40545b52755058545c591b565a58"><span class="__cf_email__" data-cfemail="7d171c045315081c131a3d18101c1411531e1210">[email&#160;protected]</span></a></div>
           <div> +886 912 345 678</div>
@@ -241,6 +239,9 @@ window.__standaloneAssetPromise=(async function(){
           <div> <span>linkedin.com/in/jayhuang</span></div>
         </div>
       </div>
+      </div>
+      <div class="profile-role">Power Electronics &amp; Embedded Control Engineer <span class="profile-years">· 10+ Years Engineering · 5+ Years Product Development</span></div>
+      <div class="profile-summary">End-to-end product development, system integration and independent on-site troubleshooting.</div>
     </header>
     
     <div style="flex:1;position:relative;background:#f4f7f5;min-height:0">
