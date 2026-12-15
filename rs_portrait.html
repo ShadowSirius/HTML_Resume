@@ -735,19 +735,18 @@ class Component extends DCLogic {
     const baseT = { fontFamily: font, paintOrder: 'stroke', stroke: '#fff', strokeLinejoin: 'round' };
     els.push(h('defs', {}, h('filter', { id: 'nodeGlow', x: '-100%', y: '-100%', width: '300%', height: '300%' }, h('feGaussianBlur', { stdDeviation: 2.2, result: 'blur' }), h('feMerge', {}, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' })))));
     // Career context shares the existing SVG coordinates, without moving project or skill nodes.
-    els.push(h('rect', {key:'career-bg', x:0,y:-117,width:W,height:117,fill:'#f4f7f5'}));
+    els.push(h('rect', {key:'career-bg', x:0,y:-112,width:W,height:112,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT · 5+ YEARS', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India','1 MP · 2 EVT · 1 Patent Application Filed']},
-      {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016']}
+      {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · Electrical Engineering · 2012–2016','Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC']}
     ];
     careerGroups.forEach((g,i)=>{
       const left=g.x, right=g.x+328, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:tx,y:-95,textAnchor:anchor,fontFamily:font,fontSize:13.5,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:j===2?-19:-72+j*22,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0||i===0&&j===2?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0||i===0&&j===2)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
+        h('text',{x:tx,y:-94,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-72+j*21,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>328?{textLength:328,lengthAdjust:'spacingAndGlyphs'}:{})},line))
       ));
     });
-    els.push(h('text',{key:'collaboration-text',x:866,y:-19,textAnchor:'end',fontFamily:font,fontSize:14.5,fontWeight:400,fill:'#34463d'},'Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC'));
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 24, x2: 876, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
     dividers.forEach((d, k) => { const dl = 20 + d.col * 294; els.push(h('line', { key: 'coldiv' + k, x1: dl + 6, x2: dl + 276, y1: d.top - 7, y2: d.top - 7, stroke: ink, strokeWidth: 1, strokeDasharray: '5 5', opacity: 0.4 })); });
     const gStyle = this.props.rootStyle || 'straight', lStyle = this.state.linkStyle || {};
@@ -878,7 +877,7 @@ class Component extends DCLogic {
 
 
     els.push(...handles);
-    return h('svg', { id: 'treeSvg', viewBox: `0 -117 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 117}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
+    return h('svg', { id: 'treeSvg', viewBox: `0 -112 ${W} ${Math.max(H, ...bNodes.map(n=>n.py+Math.max(1,n.lines?.length||1)*lineH+12)) + 112}`, width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', onClick: e => this.canvasClick(e), onPointerMove: e => this.dragMove(e), onPointerUp: () => this.dragEnd(), onPointerLeave: () => { if (!this._routeDrag) this.dragEnd(); }, onPointerCancel: () => this.dragEnd(), onLostPointerCapture: () => this.dragEnd(), style: { display: 'block', touchAction: 'none' } }, ...els);
   }
 
   resumeSnapshot() {
