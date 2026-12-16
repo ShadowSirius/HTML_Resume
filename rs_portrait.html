@@ -754,7 +754,7 @@ class Component extends DCLogic {
     els.push(h('rect', {key:'career-bg', x:34,y:-120,width:W-68,height:120,fill:'#f4f7f5'}));
     const careerGroups = [
       {x:34, title:'PRODUCT DEVELOPMENT', lines:['Delta Electronics · Senior Firmware Engineer','Overseas On-site Support · Japan / India','1 MP · 2 EVT · 1 Patent Application Filed']},
-      {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · Ph.D. Candidacy · 2019–','NTUT · M.S. EE — Power Electronics · 2016–2018','KUAS · B.S. EE · 2012–2016','Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC']}
+      {x:538, title:'EDUCATION & RESEARCH', lines:['NTUT · Ph.D. Candidacy · 2019–','NTUT · M.S. EE · 2016–2018','KUAS · B.S. EE · 2012–2016','Collaboration: MOST · ITRI · LSC · Gogoro · SYM · CMC']}
     ];
     careerGroups.forEach((g,i)=>{
       const inset=12, left=g.x+inset, right=g.x+328-inset, textW=right-left, anchor=i===0?'start':'end', tx=i===0?left:right;
