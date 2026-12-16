@@ -242,8 +242,8 @@ window.__standaloneAssetPromise=(async function(){
         </div>
       </div>
       </div>
-      <div class="profile-role">Power Electronics &amp; Embedded Control Engineer <span class="profile-years">· 10+ Years Engineering / 5+ Years Product Development</span></div>
-      <div class="profile-summary">End-to-end Product Development, Cross-disciplinary Integration and System-level Problem-solving.</div>
+      <div class="profile-role">Power Electronics &amp; Embedded Control Engineer <span class="profile-years">· 5+ Years Product Development / 10+ Years Engineering</span></div>
+      <div class="profile-summary">End-to-end Product Development, Cross-disciplinary Integration and System Problem Solving.</div>
     </header>
     
     <div style="{{ diagramStyle }}">
@@ -754,8 +754,8 @@ class Component extends DCLogic {
     careerGroups.forEach((g,i)=>{
       const inset=12, left=g.x+inset, right=g.x+328-inset, textW=right-left, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
-        h('text',{x:tx,y:-82,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-60+j*20,textAnchor:anchor,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d'},line))
+        h('text',{x:tx,y:-80,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-58+j*20,textAnchor:anchor,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d'},line))
       ));
     });
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 34, x2: 866, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
