@@ -643,8 +643,9 @@ class Component extends DCLogic {
     };
     // Reserve real card heights plus a minimum gap before laying out the skill roots.
     const CARD_TOP = 20, CARD_MIN_GAP = 10, CARD_ROOT_GAP = 17;
-    const cardBodyLines = (p, size) => p.desc.split('\n').flatMap(line => line === 'MOSFET/SiC/GaN Design/Layout/Validation' ? [line] : wrapText(line, 284, size));
-    const cardHOf = id => { const p = PROJECTS[id]; const count = cardBodyLines(p, 13.5).length + (p.result ? wrapText(p.result, 270, 13.5).length : 0); return 53 + (p.name.split('\n').length - 1)*18 + Math.max(0,count-1)*18 + (p.flag ? 10 : 0); };
+    const CARD_BODY_SIZE = 12.5, CARD_TITLE_SIZE = 13.5, CARD_YEAR_SIZE = 12;
+    const cardBodyLines = (p, size) => wrapText(p.desc, 284, size);
+    const cardHOf = id => { const p = PROJECTS[id]; const count = cardBodyLines(p, CARD_BODY_SIZE).length + (p.result ? wrapText(p.result, 270, CARD_BODY_SIZE).length : 0); return 53 + (p.name.split('\n').length - 1)*18 + Math.max(0,count-1)*18 + (p.flag ? 10 : 0); };
     const requiredSideHeight = ids => ids.reduce((sum,id)=>sum+cardHOf(id),0)+Math.max(0,ids.length-1)*CARD_MIN_GAP;
     const projectIds = Object.keys(PROJECTS);
     const groundY = Math.max(579, CARD_TOP + CARD_ROOT_GAP + Math.max(requiredSideHeight(projectIds.filter(id=>PROJECTS[id].type==='Research')),requiredSideHeight(projectIds.filter(id=>PROJECTS[id].type!=='Research'))));
@@ -754,7 +755,7 @@ class Component extends DCLogic {
       const inset=12, left=g.x+inset, right=g.x+328-inset, textW=right-left, anchor=i===0?'start':'end', tx=i===0?left:right;
       els.push(h('g',{key:'career-'+i,className:'career-heading'},
         h('text',{x:tx,y:-82,textAnchor:anchor,fontFamily:font,fontSize:14,fontWeight:700,letterSpacing:1,fill:'#426a61'},g.title),
-        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-60+j*20,textAnchor:anchor,fontFamily:font,fontSize:14.5,fontWeight:j===0?700:400,fill:'#34463d',...(estimateWidth(line,14.5,j===0)>textW?{textLength:textW,lengthAdjust:'spacingAndGlyphs'}:{})},line))
+        ...g.lines.map((line,j)=>h('text',{key:j,x:tx,y:-60+j*20,textAnchor:anchor,fontFamily:font,fontSize:13,fontWeight:j===0?700:400,fill:'#34463d'},line))
       ));
     });
     els.push(h('line', { className: 'ground-line', key: 'ground', x1: 34, x2: 866, y1: groundY, y2: groundY, stroke: ink, strokeWidth: 1.1 }));
@@ -809,8 +810,8 @@ class Component extends DCLogic {
       const cardOpacity = dim ? 0.35 : 1;
       const nameLines = pj.name.split('\n');
       const nameLineH = 18;
-      const nameSize = 15;
-      const descSize = 13.5;
+      const nameSize = CARD_TITLE_SIZE;
+      const descSize = CARD_BODY_SIZE;
       const bodyRaw = pj.result ? pj.desc + '\n' + pj.result : pj.desc;
       const bodyLines = cardBodyLines(pj, descSize); const resultLines = pj.result ? wrapText(pj.result, 270, descSize) : []; const descLines = [...bodyLines, ...resultLines];
       const descLineH = 18;
@@ -821,9 +822,9 @@ class Component extends DCLogic {
         onPointerDown: e => this.dragStart(e, 'c:' + b.id), onClick: toggle, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } },
         opacity: cardOpacity, style: { cursor: CURSOR_PAN, touchAction: 'none' } },
         ...(pj.flag ? [h('text', { x: textX, y: y + 11, fontFamily: font, fontSize: 8, fontWeight: 700, letterSpacing: 1.8, fill: accent }, 'FLAGSHIP')] : []),
-        h('text', { x: textX, y: nameY, fontFamily: font, fontSize: nameSize, fontWeight: 700, fill: '#263d35' }, nameLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? nameLineH : 0, ...(estimateWidth(line, nameSize, true) * 1.1 > Math.max(100, textRight - textX - estimateWidth(pj.year, 13.5) - 12) ? { textLength: Math.max(100, textRight - textX - estimateWidth(pj.year, 13.5) - 12), lengthAdjust: 'spacingAndGlyphs' } : {}) }, line))),
-        h('text', { x: textRight, y: nameY, textAnchor: 'end', fontFamily: font, fontSize: 13.5, fontWeight: 400, fill: '#617169' }, pj.year),
-        h('text', { x: textX, y: descY, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, descLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? descLineH : 0, fontWeight: j >= bodyLines.length ? 700 : 400, ...(line === 'MOSFET/SiC/GaN Design/Layout/Validation' ? {fontSize:12.8,textLength:284,lengthAdjust:'spacingAndGlyphs'} : {}), ...(line !== 'MOSFET/SiC/GaN Design/Layout/Validation' && estimateWidth(line,descSize,j >= bodyLines.length)>textRight-textX?{textLength:textRight-textX,lengthAdjust:'spacingAndGlyphs'}:{}) }, line)))
+        h('text', { x: textX, y: nameY, fontFamily: font, fontSize: nameSize, fontWeight: 700, fill: '#263d35' }, nameLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? nameLineH : 0 }, line))),
+        h('text', { x: textRight, y: nameY, textAnchor: 'end', fontFamily: font, fontSize: CARD_YEAR_SIZE, fontWeight: 400, fill: '#617169' }, pj.year),
+        h('text', { x: textX, y: descY, fontFamily: font, fontSize: descSize, fontWeight: 400, fill: '#4b5a53' }, descLines.map((line, j) => h('tspan', { key: j, x: textX, dy: j ? descLineH : 0, fontWeight: j >= bodyLines.length ? 700 : 400 }, line)))
       );
       els.push(card);
     });
