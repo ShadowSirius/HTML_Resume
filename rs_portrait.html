@@ -301,9 +301,9 @@ const SKILL_DATA = {
     ]},
     { name: "Firmware & Software", id: "s_firmware", children: [
       { name: "AI-assisted Engineering", id: "s_ai_engineering", children: [
+        { name: "AI-assisted Review & Validation", id: "s_ai_review_validation" },
         { name: "Agentic Coding Workflow", id: "s_agentic_coding" },
-        { name: "MCP Tool Integration", id: "s_mcp_integration" },
-        { name: "AI-assisted Review & Validation", id: "s_ai_review_validation" }
+        { name: "MCP Tool Integration", id: "s_mcp_integration" }
       ]},
       { name: "Code", id: "s_code", children: [
         { name: "Language", id: "s_language", children: [
@@ -380,7 +380,7 @@ const PROJECTS = {
   s_range_extended_e_scooter: { name: "Series-Hybrid Motorcycle", type: "Research", app: "EV", year: "2020–2021", tags: [], desc: "Engine–Generator Coordinated Control\nPowertrain Integration and Validation\nAnsys Twin System Simulation", result: "No-load to Rated Load in 100 ms", chipH: 98, activeSkills: ["s_enginecontrol", "s_powerstage", "s_matlab", "s_cv_cc", "s_pmsm"] },
   s_escooter: { name: "E-Scooter / E-Rickshaw", type: "Product", app: "EV", year: "2021–Present", tags: [], desc: "Motor drive, ISG & vehicle control\nSwing back & Cranking & Regeneration\nHill-hold & Dry CVT Slip Suppression\nInstrument Cluster Design", result: "Road-tested / ARAI-certified", chipH: 136, activeSkills: ["s_matlab", "s_powerstage", "s_peripheral", "s_assembly", "s_pmsm", "s_speed_control", "s_c", "s_bootloader", "s_iso14230", "s_cv_cc", "s_iso15762", "s_hill_hold"] },
   s_refrigerator: { name: "Refrigeration Drive", type: "Product", app: "Appliance", year: "2023", tags: [], desc: "Sensorless compressor drive\nCapacitor-less control", result: "", chipH: 79, activeSkills: ["s_c", "s_pmsm", "s_sensorless", "s_capless"] },
-  s_validation_tools: { name: "Engineering DAQ Platform", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "AI Workflow Development & MCP Integration\nCAN/UART/BLE/Wi-Fi/Ethernet/GPIB\nReal-time Signal Updates (1 ms)\nRAM Scope & Log Analysis/Replay\nAuto Testing, Tuning & Measurement\nInstrument & Dynamometer Integration", result: "", chipH: 155, activeSkills: ["s_cpp", "s_python", "s_agentic_coding", "s_mcp_integration", "s_ai_review_validation"] },
+  s_validation_tools: { name: "Engineering DAQ Platform", type: "Product", app: "Tooling", year: "2024–Present", tags: [], desc: "CAN/UART/BLE/Wi-Fi/Ethernet/GPIB\nReal-time Signal Updates (1 ms)\nRAM Scope & Log Analysis/Replay\nAuto Testing, Tuning & Measurement\nInstrument & Dynamometer Integration\nAI Workflow Development & MCP Integration", result: "", chipH: 155, activeSkills: ["s_cpp", "s_python", "s_agentic_coding", "s_mcp_integration", "s_ai_review_validation"] },
   // 2016~2018 e-scooter 0->1 build; type: "Research" routes it to the right column - left column is full (480/532). `type` is not rendered on the card.
   s_escooter_early: { name: "Electric Scooter Drive", type: "Research", app: "EV", year: "2016–2018", tags: [], desc: "NTUT Master's Thesis\nMOSFET/SiC/GaN Design/Layout/Validation\nAssembly Firmware from Scratch\nArchitecture & Memory Planning\nMatlab Control Algorithm Simulation\nSVPWM / DPWM1 / OVM / Six-step", result: "1.5× Constant Power Region", chipH: 155, activeSkills: ["s_matlab", "s_assembly", "s_svpwm", "s_ovm", "s_sixstep_onepulse", "s_powerstage", "s_peripheral", "s_mosfet", "s_gan", "s_sic"] }
 };
