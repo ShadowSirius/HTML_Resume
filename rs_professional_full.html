@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>MinLang Huang | Professional Resume</title><style>*{box-sizing:border-box}body{margin:0;background:#252c30;font:10pt Arial,sans-serif;color:#202b32}#toolbar{display:flex;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}button,a.nav{font:inherit;background:white;color:#243e50;border:0;padding:8px 14px;border-radius:4px;text-decoration:none;cursor:pointer}#viewport{display:flex;justify-content:center;padding:0 12px 20px}#frame{flex:none;position:relative}.page{width:210mm;height:297mm;background:white;padding:8mm 11mm;transform-origin:top left;position:relative;overflow:hidden;display:flex;flex-direction:column}header{border-bottom:2px solid #426477;padding-bottom:2mm}h1{font-size:27pt;margin:0 0 1mm;letter-spacing:-.5pt}header p{font-size:13pt;font-weight:bold;margin:0 0 1mm}.sub{font-size:10pt;color:#526674}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:2mm 0}.metric{background:#e9eff3;padding:2mm}.metric strong{display:block;font-size:15pt;color:#294b60}.metric span{font-size:8.5pt}section{margin:1.5mm 0}h2{font-size:12pt;margin:0 0 1.7mm;border-bottom:1px solid #a5b7c2;padding-bottom:1mm;color:#294b60}p{margin:0;line-height:1.28}.band{display:grid;grid-template-columns:23mm 1fr;gap:2mm;margin:1mm 0}.rail{background:#dce8f1;color:#294b60;font-weight:bold;font-size:9pt;padding:2mm;display:flex;align-items:center}.green .rail{background:#e3ebdc;color:#48613e}.amber .rail{background:#f5e8d8;color:#79552c}.cells{display:grid;grid-template-columns:1fr 1fr;gap:1mm 3mm;padding:.5mm 0}.cells p{font-size:9.2pt}.cells strong{display:block;color:#36596d;margin-bottom:.5mm}.entry{margin:1mm 0}.entry h3{font-size:10pt;margin:0 0 .7mm;background:#e9eff3;padding:1.1mm 2mm;display:flex;justify-content:space-between;gap:2mm}.entry p{font-size:9.6pt;padding:0 2mm}.date{font-size:9pt;font-weight:normal;white-space:nowrap}.edu{display:grid;grid-template-columns:24mm 1fr;gap:1mm 3mm;font-size:9.5pt;line-height:1.3}.edu time{color:#36596d;font-weight:bold}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.bottom p{font-size:9.3pt}.footer{margin-top:auto;flex-shrink:0;border-top:1px solid #a5b7c2;padding-top:1.5mm;display:flex;justify-content:space-between;font-size:8pt;color:#526674}@page{size:A4 portrait;margin:0}@media print{body{background:white}#toolbar{display:none}#viewport{display:block;padding:0}#frame{width:210mm!important;height:297mm!important}.page{transform:none!important;break-inside:avoid}}
+:root{--paper-width:210mm;--paper-height:297mm}
+body{font-family:Arial,Helvetica,sans-serif}
+#toolbar{gap:8px;align-items:center}
+#toolbar button{font-weight:600}
+#toolbar button:hover{background:#e9eff3}
+#viewport{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 12px 20px}
+.frame{flex:none;position:relative;box-shadow:0 6px 24px #0004;overflow:hidden}
+.page{padding:8mm 11mm;overflow:visible}
+.content{flex:0 0 auto}
+header .identity{display:flex;align-items:center;justify-content:space-between;gap:5mm}
+header h1{margin:0 0 2mm;white-space:nowrap}
+address{display:flex;gap:3mm;align-items:center;font-style:normal;font-size:8.5pt;line-height:1.5;color:#334c5b}
+address div:last-child{border-left:1px solid #a5b7c2;padding-left:3mm}
+address a{color:inherit;text-decoration:none}
+address a:hover{text-decoration:underline}
+header .specialty{font-size:13pt;margin:0 0 1mm;color:#294b60}
+header .sub{font-size:11pt;line-height:1.28;font-weight:600;color:#202b32}
+.metrics{grid-template-columns:repeat(3,1fr);margin:2.5mm 0}
+.metric{padding:2mm 3mm}
+.metric strong{font-size:16pt}
+section{margin:2mm 0}
+h2{font-size:12pt}
+.employer{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.4mm;color:#294b60;font-size:12pt;gap:2mm}
+.employer span{font-weight:600;font-size:10.5pt}
+.intro{margin:0 0 1mm;font-size:10pt}
+.entry{margin:1.6mm 0;break-inside:avoid}
+.entry h3{font-size:10.5pt}
+.entry ul{padding-left:6mm;margin:.9mm 0 0;font-size:10pt;line-height:1.3}
+.entry li{padding-left:.5mm;margin:.55mm 0}
+.entry li.outcome{color:#294b60}
+.entry li strong,.result{font-weight:700}
+.entry p{font-size:10pt}
+.education h3{display:block}
+.education p{padding-top:.6mm}
+.school{font-size:10pt;font-weight:700;color:#294b60;margin:2mm 0 1mm}
+.research{margin:1mm 0}
+.research h3{font-size:10pt}
+.research p{font-size:9.5pt;line-height:1.24}
+.research .result{color:#294b60;margin-top:.5mm}
+.band{grid-template-columns:27mm 1fr;margin:1.5mm 0;gap:2.5mm;align-items:stretch}
+.rail{margin:0;font-size:9pt;overflow-wrap:normal}
+.cells{column-gap:3mm;row-gap:1.2mm;align-items:start;padding:1mm 0}
+.cells p{font-size:9pt;line-height:1.23;break-inside:avoid}
+.cells strong{font-size:9pt;margin-bottom:.35mm}
+.slate .rail{background:#e9e7ef;color:#57506b}
+.page-two section:first-child{margin-top:0}
+.footer{margin-top:auto;color:#526674}
+.print-note{color:#dce8f1;font-size:9pt}
+@media print{
+ body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #toolbar{display:none}
+ #viewport{display:block;padding:0}
+ .frame{width:210mm!important;height:297mm!important;box-shadow:none;break-after:page;page-break-after:always}
+ .frame:last-child{break-after:auto;page-break-after:auto}
+ .page{width:210mm;height:297mm;transform:none!important;break-inside:avoid}
+ .frame{overflow:visible}
+}
+
+.kpi{font-size:10pt;font-weight:700;color:#294b60;margin:0 0 1.2mm}.education h3{font-size:9.5pt;white-space:nowrap}.page-two .cells{row-gap:.8mm;padding:.6mm 0}.page-two .band{margin:1mm 0}.page-two .research{margin:.8mm 0}.page-two section{margin:1.5mm 0}
+</style></head><body><nav aria-label="Resume actions" id="toolbar"><button onclick="window.print()" type="button">Print / Save PDF · A4</button><span class="print-note">2 pages</span></nav><div id="viewport"><div class="frame"><main class="page"><div class="content"><header><div class="identity"><h1>MinLang Huang</h1><address><div><a href="mailto:jay811006@gmail.com">jay811006@gmail.com</a><br/><a href="tel:+886912058596">+886 912 058 596</a></div><div>Taiwan<br/><a href="https://linkedin.com/in/tw-hml/">linkedin.com/in/tw-hml/</a></div></address></div>
+<p class="specialty">Power Electronics &amp; Embedded Control</p><div class="sub">End-to-End Product Development, Cross-Disciplinary Integration and System-Level Problem-Solving</div></header><section><h2>Professional Experience</h2><div class="employer"><strong>Delta Electronics</strong><span>Senior Firmware Engineer</span></div><p class="kpi">2 MP | 2 EVT | 1 Granted Patent</p><p class="intro">Developed real-time embedded firmware architecture covering system-level control strategies, motor drive and power converter control, system communication and diagnostics.</p><p class="intro">Provided overseas on-site engineering support in Japan and India.</p><article class="entry"><h3>E-Scooter &amp; E-Rickshaw System Control</h3><ul><li>Developed vehicle-level control across multiple two- and three-wheeler programs, including operating modes, hill hold and dry CVT slip suppression.</li><li>Integrated motor drives, batteries and clutches, and designed the instrument cluster.</li><li class="outcome">Conducted urban and highway road tests. <strong>The vehicle received ARAI certification.</strong></li></ul></article><article class="entry"><h3>Portable Generator</h3><ul><li>Developed sensorless generator control with flying start and grid-forming/grid-following inverter control.</li><li>Implemented droop control and virtual impedance for communication-less parallel operation.</li><li class="outcome">Achieved <strong>near-zero no-load circulating current</strong> between two generators.</li><li class="outcome">Achieved <strong>THDv &lt; 1%</strong> under rated resistive and inductive loads.</li></ul></article><article class="entry"><h3>Mild-Hybrid Integrated Starter Generator (ISG)</h3><ul><li>Implemented swing-back, engine cranking and regenerative power generation in the ISG motor drive.</li><li class="outcome">Implemented control strategies to <strong>reduce cranking current</strong>.</li><li class="outcome">Enabled wide-speed-range operation.</li></ul></article><article class="entry"><h3>Refrigeration Compressor Drive</h3><ul><li class="outcome">Developed a <strong>capacitor-less sensorless compressor drive</strong> for a wide input voltage range.</li></ul></article></section><section><h2>Independent Development</h2><article class="entry"><h3>Engineering DAQ Platform | 2024–Present</h3><ul><li>Developed a multi-interface engineering platform supporting CAN, UART, BLE, Wi-Fi, Ethernet and GPIB.</li><li class="outcome">Implemented <strong>1 ms signal updates</strong>, a RAM scope, data logging, log analysis and replay.</li><li>Integrated instruments and dynamometers for automated testing, tuning and measurement. Developed AI workflows and integrated MCP tools.</li></ul></article></section><section><h2>Education &amp; Research</h2><div class="entry education"><h3>National Taipei University of Technology | M.S. (EE), 2016–2018 | Ph.D. Candidacy</h3><p>Conducted end-to-end engineering development from initial design to experimental validation.</p><ul><li>Designed, implemented and validated MOSFET-, GaN- and SiC-based power stages and peripheral control circuits, including PCB layout.</li><li>Developed assembly-based embedded firmware from scratch, including firmware architecture, register configuration, PIE vector table and memory layout.</li><li>Participated in multiple government-funded and industry–academia collaborative projects involving MOST, ITRI, LSC, Gogoro, SYM and CMC.</li></ul></div></section><section><h2>Selected Research Projects</h2><article class="entry research"><h3>Series-Hybrid Motorcycle (2020–2021)</h3><p>Coordinated engine and generator control, integrated the powertrain via CAN, simulated the system in Ansys Twin Builder and validated it on the bench.</p><p class="result">Reached rated load from no load in 100 ms.</p></article></section></div><footer class="footer"><span>MinLang Huang · Professional Resume</span><span>Page 1 / 2</span></footer></main></div><div class="frame"><main class="page page-two"><div class="content"><section><h2>Selected Research Projects</h2><article class="entry research"><h3>PM-Assisted Synchronous Reluctance Motor (2019–2021)</h3><p>Evaluated Y–Δ windings using Ansys Maxwell and Twin Builder co-simulation.</p><p class="result">Designed a 680 V / 4.5 kW SiC power stage. Published a 2020 MOST conference paper.</p></article><article class="entry research"><h3>Six-Phase PMSM (2018–2019)</h3><p>Used interleaved modulation to reduce DC-link capacitance and co-simulated the drive in Ansys Maxwell and Twin Builder.</p><p class="result">Reduced current ripple by up to 50%.</p></article><article class="entry research"><h3>Electric Scooter Drive — Master's Thesis (2016–2018)</h3><p>Designed, laid out and validated MOSFET, SiC and GaN power stages. Defined the memory layout and wrote assembly firmware from scratch. Simulated SVPWM, DPWM1, overmodulation and six-step control in MATLAB.</p><p class="result">Extended the constant-power region to 1.5× its original range.</p></article><div class="school">National Kaohsiung University of Applied Sciences | B.S. in Electrical Engineering, 2012–2016</div><article class="entry research"><h3>Grid-Tied PV Inverter (2013–2015)</h3><p>Built an IGBT-based grid-tied inverter with grid-following control and MPPT as a senior project.</p><p class="result">Achieved THDv = 2%.</p></article></section><section><h2>Technical Skills</h2><div class="band"><h3 class="rail">Control Algorithms</h3><div class="cells"><p><strong>Motor Control</strong>Capless, speed control (MF=13), position control, MTPA/MTPV, field weakening, FOC, θv control, I/F, V/F, six-step current control, voltage-phase control, interleaved modulation</p><p><strong>Position Sensing &amp; Estimation</strong>Sensorless back-EMF estimation (sliding mode observer, extended EMF), Hall sensor, MR sensor, encoder, resolver</p><p><strong>Modulation</strong>SPWM, SVPWM, DPWM1, DPWM_Min, six-step, one-pulse, OVM</p><p><strong>Controllers</strong>PID, PR, 2P2Z, SMO</p><p><strong>DC Bus</strong>PAM (dynamic boost), CV/CC, current ripple minimization</p><p><strong>Grid</strong>PFC, droop control, virtual impedance (Virtual Z), PLL (QPLL, SRF, SOGI)</p><p><strong>Applications</strong>MPPT (PV), swing-back (ISG, compressor), EV control (CVT slip, hill hold, cruise, engine)</p></div></div><div class="band green"><h3 class="rail">Firmware &amp; Software</h3><div class="cells"><p><strong>Languages</strong>Assembly, C, C++, Python</p><p><strong>Software Quality</strong>Static analysis (MISRA C), dynamic analysis (MATLAB Coverage, MATLAB Test)</p><p><strong>Version Control</strong>Git (CLI and VS Code), EWM (Rational Team Concert)</p><p><strong>MCUs (ARM, DSP, RISC-V)</strong>TI, Renesas, ST, Microchip, NXP, GigaDevice (GD), ESP32</p><p><strong>Application Firmware</strong>Bootloader, OTA, SPI, SCI/USART, CAN (ISO 15765-2 DoCAN, ISO 14229 UDS, ISO 14230 KWP2000, VESC)</p><p><strong>Process Training</strong>ISO 26262, ASPICE</p><p><strong>Development Tools</strong>GUI debugging tools (C/C++, ImGui), programmer CLI</p><p><strong>AI-Assisted Engineering</strong>AI-assisted review and validation, agentic coding workflows, MCP tool integration</p></div></div><div class="band amber"><h3 class="rail">Hardware</h3><div class="cells"><p><strong>Motor Types</strong>Three- and six-phase PMSM, SynRM, PMASynRM, IM</p><p><strong>Power Devices</strong>IGBT, MOSFET, GaN, SiC</p><p><strong>Layout</strong>Four-layer peripheral boards, power stages on standard and aluminum-based PCBs</p><p><strong>Dynamometers</strong>Active loads (Yaskawa, YL, Delta, Siemens), passive loads (EM brake), shaft alignment using dial indicators and laser alignment tools</p><p><strong>Measurement</strong>Motor parameters (R, L, Ke, Kt, J), system and circuit analysis (Bode plots, FFT, spectra)</p></div></div><div class="band slate"><h3 class="rail">Digital Twins</h3><div class="cells"><p><strong>System Simulation</strong>Ansys Twin Builder, MATLAB</p><p><strong>Circuit Simulation</strong>Ansys Q3D, SIMetrix, PSpice, PSIM</p><p><strong>Software-in-the-Loop (SIL)</strong></p></div></div></section></div><footer class="footer"><span>MinLang Huang · Professional Resume</span><span>Page 2 / 2</span></footer></main></div></div><script>
+const frames=[...document.querySelectorAll('.frame')];
+function fitContent(){
+ for(const frame of frames){
+  const page=frame.querySelector('.page');
+  const content=page.querySelector('.content');
+  const footer=page.querySelector('.footer');
+  const cs=getComputedStyle(page);
+  content.style.zoom='1';
+  const available=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-footer.offsetHeight-8;
+  const natural=content.offsetHeight;
+  if(natural>available)content.style.zoom=String(available/natural);
+ }
+}
+function fit(){
+ fitContent();
+ const width=document.documentElement.clientWidth;
+ for(const frame of frames){
+  const page=frame.querySelector('.page');
+  const s=Math.min(1,(width-24)/page.offsetWidth);
+  page.style.transform='scale('+s+')';
+  frame.style.width=(page.offsetWidth*s)+'px';
+  frame.style.height=(page.offsetHeight*s)+'px';
+ }
+}
+addEventListener('resize',fit);
+addEventListener('beforeprint',fitContent);
+addEventListener('afterprint',fit);
+if(document.fonts)document.fonts.ready.then(fit);
+fit();
+</script></body></html>
